@@ -7355,6 +7355,33 @@ HAVING COUNT(*) >= 3;`,
     solution: `WITH full_days AS (SELECT work_date FROM d1128_attendance WHERE status = 'present' GROUP BY work_date HAVING COUNT(DISTINCT emp_id) = (SELECT COUNT(*) FROM d1128_team)), g AS (SELECT work_date, julianday(work_date) - ROW_NUMBER() OVER (ORDER BY work_date) AS k FROM full_days) SELECT MIN(work_date) AS start_day, MAX(work_date) AS end_day, COUNT(*) AS days FROM g GROUP BY k ORDER BY days DESC, start_day LIMIT 1;`,
     ordered: true,
   },
+  {
+    id: 'd20261129_b1', level: 'basic', added: '2026-11-29', source: 'Interview Query', company: 'Waymo',
+    ref: 'Waymo Data Analyst interview: efficiency ranking by miles driven per kWh consumed', url: 'https://www.interviewquery.com/interview-guides/waymo-data-analyst',
+    title: 'דירוג דגמי רכב לפי יעילות אנרגטית', tables: ['d1129_av_trips'],
+    prompt: `בטבלה d1129_av_trips כל שורה היא נסיעה של רכב אוטונומי: vehicle_id, model, miles (מייל שנסעו), kwh (אנרגיה שנצרכה) ו-trip_date. בחלק מהנסיעות ערך ה-kwh חסר או שווה לאפס, ואין להתחשב בהן בשום חישוב. לכל דגם חשבו את יעילות האנרגיה שלו: סך המיילים חלקי סך ה-kwh של כל נסיעותיו התקינות (ולא ממוצע של יחסים בין הנסיעות). הציגו רק דגמים שיש להם לפחות 3 נסיעות תקינות. החזירו את העמודות model, valid_trips (מספר הנסיעות התקינות), miles_per_kwh (מעוגל ל-2 ספרות אחרי הנקודה). מיינו מהיעיל ביותר ליעיל פחות לפי הערך המעוגל, ובשוויון לפי שם הדגם בסדר אלפביתי.`,
+    hint: `לפני שמחשבים משהו, צריך להחליט אילו נסיעות בכלל נכנסות לחשבון. אחרי זה חשבו כל סכום בנפרד ורק אז חלקו, ושימו לב שהסינון על מספר הנסיעות חל על הקבוצה כולה.`,
+    solution: `SELECT model, COUNT(*) AS valid_trips, ROUND(SUM(miles) / SUM(kwh), 2) AS miles_per_kwh FROM d1129_av_trips WHERE kwh IS NOT NULL AND kwh > 0 GROUP BY model HAVING COUNT(*) >= 3 ORDER BY miles_per_kwh DESC, model;`,
+    ordered: true,
+  },
+  {
+    id: 'd20261129_i1', level: 'intermediate', added: '2026-11-29', source: 'PracHub', company: 'Waymo',
+    ref: 'SQL: Count Users With Zero or One Rides per City', url: 'https://prachub.com/interview-questions/sql-count-users-with-zero-or-one-rides-per-city',
+    title: 'משתמשים עם נסיעה אחת לכל היותר בכל עיר', tables: ['d1129_ride_users', 'd1129_ride_log'],
+    prompt: `בטבלה d1129_ride_users רשומים כל המשתמשים (user_id, city), ובטבלה d1129_ride_log רשומות נסיעות: ride_id, user_id, status ('completed' או 'cancelled') ו-ride_date. רק נסיעה בסטטוס 'completed' נחשבת נסיעה. "משתמש בתדירות נמוכה" הוא משתמש שסך הנסיעות שלו הוא 0 או 1, כולל משתמשים שאין להם אף רשומה בטבלת הנסיעות. לכל עיר החזירו את מספר המשתמשים בתדירות נמוכה, בעמודות city ו-low_frequency_users. ערים שאין בהן משתמשים כאלה לא יופיעו. מיינו לפי המספר מהגבוה לנמוך, ובשוויון לפי שם העיר בסדר אלפביתי.`,
+    hint: `חשבו קודם לכל משתמש בנפרד כמה נסיעות תקינות יש לו, וודאו שגם מי שאין לו אף נסיעה מופיע עם הערך אפס. רק אחר כך ספרו כמה משתמשים עומדים בתנאי בכל עיר.`,
+    solution: `WITH c AS (SELECT u.user_id, u.city, COUNT(l.ride_id) AS n FROM d1129_ride_users u LEFT JOIN d1129_ride_log l ON l.user_id = u.user_id AND l.status = 'completed' GROUP BY u.user_id, u.city) SELECT city, COUNT(*) AS low_frequency_users FROM c WHERE n <= 1 GROUP BY city ORDER BY low_frequency_users DESC, city;`,
+    ordered: true,
+  },
+  {
+    id: 'd20261129_a1', level: 'advanced', added: '2026-11-29', source: 'PracHub', company: 'Waymo',
+    ref: 'SQL: Users With No Rides in the Most Recent 7-Day Window, Including Non-Riders', url: 'https://prachub.com/interview-questions/sql-users-with-no-rides-in-the-most-recent-7-day-window-including-non-riders',
+    title: 'משתמשים לא פעילים ושנעלמו בשבוע האחרון בנתונים', tables: ['d1129_riders', 'd1129_rider_trips'],
+    prompt: `בטבלה d1129_riders רשומים כל המשתמשים: user_id, city ו-registered_on (תאריך הרשמה), ובטבלה d1129_rider_trips נסיעות: trip_id, user_id ו-trip_date. נגדירו את "היום האחרון" כתאריך הנסיעה המאוחר ביותר בטבלת הנסיעות (לא התאריך של היום). "החלון הנוכחי" הוא 7 ימי לוח המסתיימים ביום האחרון כולל, ו"החלון הקודם" הוא 7 הימים שלפניו, ללא חפיפה. רק משתמשים שנרשמו עד היום האחרון כולל נחשבים משתמשים זכאים. לכל עיר שיש בה משתמשים זכאים החזירו: city, eligible_users (מספר המשתמשים הזכאים), inactive_users (זכאים ללא אף נסיעה בחלון הנוכחי, כולל מי שמעולם לא נסע) ו-lapsed_users (זכאים שנסעו לפחות פעם אחת בחלון הקודם ולא נסעו בחלון הנוכחי). מיינו לפי שם העיר בסדר אלפביתי.`,
+    hint: `קבעו קודם מהו התאריך שהכול נמדד ממנו, ומתוכו את גבולות שני החלונות. אחר כך בדקו לכל משתמש זכאי בנפרד אם הייתה לו פעילות בכל חלון, כולל משתמשים שאין להם שום פעילות, ורק בסוף סכמו לפי עיר.`,
+    solution: `WITH d AS (SELECT MAX(trip_date) AS m FROM d1129_rider_trips), u AS (SELECT r.user_id, r.city, (SELECT COUNT(*) FROM d1129_rider_trips t WHERE t.user_id = r.user_id AND t.trip_date BETWEEN date(d.m, '-6 days') AND d.m) AS cur, (SELECT COUNT(*) FROM d1129_rider_trips t WHERE t.user_id = r.user_id AND t.trip_date BETWEEN date(d.m, '-13 days') AND date(d.m, '-7 days')) AS prev FROM d1129_riders r, d WHERE r.registered_on <= d.m) SELECT city, COUNT(*) AS eligible_users, SUM(cur = 0) AS inactive_users, SUM(cur = 0 AND prev > 0) AS lapsed_users FROM u GROUP BY city ORDER BY city;`,
+    ordered: true,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);
