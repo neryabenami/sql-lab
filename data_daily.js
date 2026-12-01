@@ -2023,4 +2023,15 @@ CREATE TABLE d1130_points (point_id INTEGER PRIMARY KEY, x INTEGER, y INTEGER);
 INSERT INTO d1130_points VALUES (1,2,8),(2,4,7),(3,2,3),(4,6,3),(5,4,9),(6,6,7),(7,2,7),(8,8,3),(9,4,3);
 CREATE TABLE d1130_sessions (session_id INTEGER PRIMARY KEY, account_id INTEGER, ip TEXT, login TEXT, logout TEXT);
 INSERT INTO d1130_sessions VALUES (1,1,'10.0.0.1','2026-11-01 08:00:00','2026-11-01 10:00:00'),(2,1,'10.0.0.2','2026-11-01 09:30:00','2026-11-01 09:50:00'),(3,1,'10.0.0.3','2026-11-01 09:00:00','2026-11-01 11:00:00'),(4,2,'10.0.1.1','2026-11-02 08:00:00','2026-11-02 09:00:00'),(5,2,'10.0.1.1','2026-11-02 08:30:00','2026-11-02 09:30:00'),(6,2,'10.0.1.2','2026-11-02 09:30:00','2026-11-02 10:00:00'),(7,3,'10.0.2.1','2026-11-03 12:00:00','2026-11-03 13:00:00'),(8,3,'10.0.2.2','2026-11-03 13:01:00','2026-11-03 14:00:00'),(9,4,'10.0.3.1','2026-11-04 07:00:00','2026-11-04 08:00:00'),(10,4,'10.0.3.2','2026-11-04 08:00:00','2026-11-04 09:00:00'),(11,5,'10.0.4.1','2026-11-05 20:00:00','2026-11-05 23:00:00'),(12,5,'10.0.4.2','2026-11-05 21:00:00','2026-11-05 22:00:00'),(13,5,'10.0.4.2','2026-11-05 21:00:00','2026-11-05 22:00:00'),(14,6,'10.0.5.1','2026-11-06 10:00:00','2026-11-06 11:00:00'),(15,6,'10.0.5.1','2026-11-06 12:00:00','2026-11-06 13:00:00');
+-- 2026-12-01
+CREATE TABLE d1201_notes (note_id INTEGER PRIMARY KEY, body TEXT);
+INSERT INTO d1201_notes VALUES (1,'customer asked for a refund today'),(2,'refund refund please'),(3,'refunds are processed in 5 days'),(4,'Refund pending after chargeback review'),(5,'we issued a refund. thanks'),(6,'chargeback filed by customer'),(7,'no chargebacks this month'),(8,'please refund'),(9,'refunded yesterday'),(10,'chargeback and refund both requested'),(11,'pre-refund check'),(12,'all good');
+CREATE TABLE d1201_products (product_id INTEGER PRIMARY KEY, category TEXT);
+INSERT INTO d1201_products VALUES (1,'books'),(2,'books'),(3,'books'),(4,'games'),(5,'games'),(6,'games'),(7,'garden');
+CREATE TABLE d1201_buys (buy_id INTEGER PRIMARY KEY, user_id INTEGER, product_id INTEGER);
+INSERT INTO d1201_buys VALUES (1,10,1),(2,10,2),(3,10,3),(4,10,4),(5,20,1),(6,20,2),(7,20,2),(8,20,4),(9,20,5),(10,30,2),(11,30,3),(12,30,5),(13,30,6),(14,40,4),(15,40,5),(16,40,6),(17,40,7),(18,50,7),(19,50,1),(20,60,5),(21,60,6),(22,60,7),(23,60,3);
+CREATE TABLE d1201_reqs (project_id INTEGER, skill TEXT, importance INTEGER);
+INSERT INTO d1201_reqs VALUES (1,'python',5),(1,'sql',4),(1,'tableau',3),(2,'sql',5),(2,'excel',2),(3,'python',3),(3,'r',4);
+CREATE TABLE d1201_skills (candidate_id INTEGER, skill TEXT, proficiency INTEGER);
+INSERT INTO d1201_skills VALUES (1,'python',5),(1,'sql',5),(1,'tableau',2),(1,'excel',5),(2,'python',4),(2,'sql',4),(2,'tableau',3),(3,'python',5),(3,'sql',3),(3,'tableau',4),(4,'sql',5),(4,'excel',3),(4,'python',3),(5,'sql',4),(5,'excel',2),(5,'r',5),(6,'python',3),(6,'r',4),(7,'r',5),(7,'python',2),(8,'sql',5),(8,'excel',2);
 `;
