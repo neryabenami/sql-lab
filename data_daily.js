@@ -2056,4 +2056,11 @@ CREATE TABLE d1204_quiz (attempt_id INTEGER PRIMARY KEY, student TEXT, score INT
 INSERT INTO d1204_quiz VALUES (1,'Avi',5),(2,'Bat',12),(3,'Gal',19),(4,'Dan',40),(5,'Hila',45),(6,'Dana',52),(7,'Zeev',59),(8,'Tal',60),(9,'Yoni',61),(10,'Noa',75),(11,'Omer',79),(12,'Rami',80),(13,'Lior',85),(14,'Mor',92),(15,'Eli',100),(16,'Shir',NULL),(17,'Ben',NULL);
 CREATE TABLE d1204_impr (row_id INTEGER PRIMARY KEY, campaign_id TEXT, impr_date TEXT, impressions INTEGER);
 INSERT INTO d1204_impr VALUES (1,'A','2026-03-01',100),(2,'A','2026-03-01',50),(3,'A','2026-03-02',200),(4,'A','2026-03-05',90),(5,'B','2026-03-03',40),(6,'B','2026-03-04',60),(7,'B','2026-03-09',100),(8,'C','2026-03-02',500),(9,'D','2026-03-01',0),(10,'D','2026-03-02',30),(11,'E','2026-03-06',80),(12,'E','2026-03-07',70),(13,'E','2026-03-08',95),(14,'E','2026-03-10',60),(15,'F','2026-03-02',120),(16,'F','2026-03-03',90);
+-- 2026-12-05
+CREATE TABLE d1205_cities (state TEXT, city TEXT, PRIMARY KEY (state, city));
+INSERT INTO d1205_cities VALUES ('Texas','Houston'),('Texas','Austin'),('Texas','Dallas'),('Ohio','Toledo'),('Ohio','Akron'),('Nevada','Reno'),('Oregon','Salem'),('Oregon','Bend'),('Oregon','Portland'),('Oregon','Eugene'),('Utah','Provo');
+CREATE TABLE d1205_purchases (purchase_id INTEGER PRIMARY KEY, user_id INTEGER, purchase_date TEXT, amount REAL);
+INSERT INTO d1205_purchases VALUES (1,11,'2026-02-27',90),(2,12,'2026-03-02',40),(3,13,'2026-03-06',120),(4,14,'2026-03-06',80.5),(5,11,'2026-03-07',15),(6,15,'2026-03-13',60),(7,12,'2026-03-14',22),(8,16,'2026-03-20',35),(9,17,'2026-03-20',45),(10,13,'2026-03-20',10),(11,14,'2026-03-30',70),(12,15,'2026-03-31',55),(13,16,'2026-04-03',200);
+CREATE TABLE d1205_access_log (log_id INTEGER PRIMARY KEY, ip TEXT, status INTEGER);
+INSERT INTO d1205_access_log VALUES (1,'192.168.1.10',200),(2,'256.10.0.1',404),(3,'10.0.0.1',200),(4,'192.168.01.1',200),(5,'256.10.0.1',500),(6,'172.16.0',200),(7,'8.8.8.8',200),(8,'0.0.0.0',200),(9,'10.0.0.1.5',404),(10,'192.168.01.1',403),(11,'300.1.1.1',200),(12,'1.2.3.4',200),(13,'172.16.0',200),(14,'00.0.0.0',200),(15,'255.255.255.255',200),(16,'1.2.3.256',200);
 `;
