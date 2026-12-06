@@ -2063,4 +2063,13 @@ CREATE TABLE d1205_purchases (purchase_id INTEGER PRIMARY KEY, user_id INTEGER, 
 INSERT INTO d1205_purchases VALUES (1,11,'2026-02-27',90),(2,12,'2026-03-02',40),(3,13,'2026-03-06',120),(4,14,'2026-03-06',80.5),(5,11,'2026-03-07',15),(6,15,'2026-03-13',60),(7,12,'2026-03-14',22),(8,16,'2026-03-20',35),(9,17,'2026-03-20',45),(10,13,'2026-03-20',10),(11,14,'2026-03-30',70),(12,15,'2026-03-31',55),(13,16,'2026-04-03',200);
 CREATE TABLE d1205_access_log (log_id INTEGER PRIMARY KEY, ip TEXT, status INTEGER);
 INSERT INTO d1205_access_log VALUES (1,'192.168.1.10',200),(2,'256.10.0.1',404),(3,'10.0.0.1',200),(4,'192.168.01.1',200),(5,'256.10.0.1',500),(6,'172.16.0',200),(7,'8.8.8.8',200),(8,'0.0.0.0',200),(9,'10.0.0.1.5',404),(10,'192.168.01.1',403),(11,'300.1.1.1',200),(12,'1.2.3.4',200),(13,'172.16.0',200),(14,'00.0.0.0',200),(15,'255.255.255.255',200),(16,'1.2.3.256',200);
+-- 2026-12-06
+CREATE TABLE d1206_loans (loan_id INTEGER PRIMARY KEY, member_id INTEGER, genre TEXT, loan_date TEXT, return_date TEXT);
+INSERT INTO d1206_loans VALUES (1,101,'Fantasy','2026-10-01','2026-10-15'),(2,102,'Fantasy','2026-10-03','2026-10-10'),(3,103,'Fantasy','2026-10-20',NULL),(4,101,'Fantasy','2026-11-01','2026-11-04'),(5,104,'History','2026-10-05','2026-10-26'),(6,105,'History','2026-10-12',NULL),(7,102,'History','2026-11-02','2026-11-12'),(8,106,'Cooking','2026-10-09','2026-10-16'),(9,107,'Cooking','2026-10-18',NULL),(10,103,'Science','2026-10-02','2026-10-09'),(11,108,'Science','2026-10-30',NULL),(12,104,'Science','2026-11-03','2026-11-10'),(13,105,'Science','2026-11-05',NULL),(14,109,'Poetry','2026-10-11','2026-10-14'),(15,110,'Poetry','2026-11-08',NULL),(16,106,'Science','2026-11-09','2026-11-20');
+CREATE TABLE d1206_dc_capacity (datacenter_id INTEGER, month TEXT, capacity INTEGER);
+INSERT INTO d1206_dc_capacity VALUES (1,'2026-01',500),(1,'2026-02',500),(2,'2026-01',300),(2,'2026-02',350),(3,'2026-01',200),(3,'2026-02',200);
+CREATE TABLE d1206_dc_demand (customer_id INTEGER, datacenter_id INTEGER, month TEXT, demand INTEGER);
+INSERT INTO d1206_dc_demand VALUES (11,1,'2026-01',120),(12,1,'2026-01',200),(13,1,'2026-02',150),(11,2,'2026-01',100),(14,2,'2026-01',90),(12,2,'2026-02',210),(15,2,'2026-02',160),(13,3,'2026-02',230),(16,1,'2026-02',90);
+CREATE TABLE d1206_staff (employee_id INTEGER PRIMARY KEY, title TEXT, salary INTEGER);
+INSERT INTO d1206_staff VALUES (1,'Engineer',100),(2,'Engineer',105),(3,'Engineer',95),(4,'Engineer',110),(5,'Engineer',260),(6,'Engineer',40),(7,'Analyst',70),(8,'Analyst',72),(9,'Analyst',68),(10,'Analyst',140),(11,'Designer',50),(12,'Designer',400),(13,'Manager',200),(14,'Manager',210),(15,'Manager',205);
 `;
