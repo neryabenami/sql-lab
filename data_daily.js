@@ -2072,4 +2072,16 @@ CREATE TABLE d1206_dc_demand (customer_id INTEGER, datacenter_id INTEGER, month 
 INSERT INTO d1206_dc_demand VALUES (11,1,'2026-01',120),(12,1,'2026-01',200),(13,1,'2026-02',150),(11,2,'2026-01',100),(14,2,'2026-01',90),(12,2,'2026-02',210),(15,2,'2026-02',160),(13,3,'2026-02',230),(16,1,'2026-02',90);
 CREATE TABLE d1206_staff (employee_id INTEGER PRIMARY KEY, title TEXT, salary INTEGER);
 INSERT INTO d1206_staff VALUES (1,'Engineer',100),(2,'Engineer',105),(3,'Engineer',95),(4,'Engineer',110),(5,'Engineer',260),(6,'Engineer',40),(7,'Analyst',70),(8,'Analyst',72),(9,'Analyst',68),(10,'Analyst',140),(11,'Designer',50),(12,'Designer',400),(13,'Manager',200),(14,'Manager',210),(15,'Manager',205);
+-- 2026-12-07
+CREATE TABLE d1207_trips (trip_id INTEGER PRIMARY KEY, city TEXT, status TEXT);
+INSERT INTO d1207_trips VALUES (1,'Haifa','completed'),(2,'Haifa','completed'),(3,'Haifa','completed'),(4,'Haifa','cancelled_by_driver'),(5,'Haifa','completed'),(6,'Haifa','completed'),(7,'Haifa','cancelled_by_rider'),(8,'Haifa','completed'),(9,'Haifa','completed'),(10,'Haifa','completed'),(11,'Tel Aviv','completed'),(12,'Tel Aviv','completed'),(13,'Tel Aviv','cancelled_by_driver'),(14,'Tel Aviv','cancelled_by_driver'),(15,'Tel Aviv','cancelled_by_rider'),(16,'Tel Aviv','completed'),(17,'Tel Aviv','completed'),(18,'Tel Aviv','completed'),(19,'Tel Aviv','cancelled_by_driver'),(20,'Tel Aviv','completed'),(21,'Eilat','completed'),(22,'Eilat','completed'),(23,'Eilat','completed'),(24,'Eilat','completed'),(25,'Eilat','completed'),(26,'Jerusalem','completed'),(27,'Jerusalem','cancelled_by_rider'),(28,'Jerusalem','cancelled_by_driver'),(29,'Jerusalem','cancelled_by_rider'),(30,'Jerusalem','completed'),(31,'Jerusalem','cancelled_by_driver'),(32,'Jerusalem','completed'),(33,'Jerusalem','completed'),(34,'Beer Sheva','completed'),(35,'Beer Sheva','completed'),(36,'Beer Sheva','cancelled_by_driver'),(37,'Beer Sheva','cancelled_by_rider');
+CREATE TABLE d1207_emp_names (employee_id INTEGER PRIMARY KEY, name TEXT);
+INSERT INTO d1207_emp_names VALUES (2,'Kim'),(4,'Noa'),(5,'Omer'),(7,'Dana'),(8,'Yuval'),(11,'Lior');
+CREATE TABLE d1207_emp_salaries (employee_id INTEGER PRIMARY KEY, salary INTEGER);
+INSERT INTO d1207_emp_salaries VALUES (5,8000),(1,9500),(4,7200),(9,6100),(11,10400),(12,5500);
+CREATE TABLE d1207_ledger (txn_id INTEGER PRIMARY KEY, account_id INTEGER, txn_date TEXT, amount INTEGER);
+INSERT INTO d1207_ledger VALUES (1,1,'2026-01-02',500),(2,1,'2026-01-05',-300),(3,1,'2026-01-09',-400),(4,1,'2026-01-15',-100),(5,1,'2026-01-20',900),(6,1,'2026-01-25',-1000),
+(7,2,'2026-01-03',200),(8,2,'2026-01-10',-200),(9,2,'2026-01-12',150),
+(10,3,'2026-01-04',-50),(11,3,'2026-01-04',80),(12,3,'2026-01-18',-60),(13,3,'2026-02-01',-20),
+(14,4,'2026-01-06',1000),(15,4,'2026-01-07',-1000),(16,4,'2026-01-08',-1),(17,4,'2026-01-08',1),(18,4,'2026-01-30',300),(19,5,'2026-01-09',-30),(20,5,'2026-01-14',-20),(21,5,'2026-01-21',10);
 `;
