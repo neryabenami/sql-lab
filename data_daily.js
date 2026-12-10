@@ -2118,4 +2118,17 @@ CREATE TABLE d1209_orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER, or
 INSERT INTO d1209_orders VALUES (1,1,'2026-01-05 10:00',100),(2,1,'2026-02-01 09:00',150),(3,1,'2026-03-10 12:00',120),(4,2,'2026-01-07 08:00',80),
 (5,3,'2026-01-09 10:00',60),(6,3,'2026-01-09 10:00',90),(7,3,'2026-01-20 10:00',60),
 (9,4,'2026-02-02 11:00',200),(8,4,'2026-02-02 11:00',50),(10,5,'2026-03-01 00:00',40),(11,5,'2026-02-01 00:00',55);
+-- 2026-12-10
+CREATE TABLE d1210_reviews (review_id INTEGER PRIMARY KEY, business_id INTEGER, stars INTEGER);
+INSERT INTO d1210_reviews VALUES (1,1,5),(2,1,4),(3,1,5),(4,2,4),(5,2,4),(6,3,5),(7,3,3),(8,3,5),(9,4,4),
+(10,5,2),(11,5,1),(12,6,5),(13,6,NULL),(14,6,4),(15,7,NULL),(16,8,3),(17,8,4),(18,9,5),(19,9,5),(20,9,5),(21,9,5),(22,10,4),(23,10,5);
+CREATE TABLE d1210_activities (activity_id INTEGER PRIMARY KEY, name TEXT);
+INSERT INTO d1210_activities VALUES (1,'Chess'),(2,'Yoga'),(3,'Hiking'),(4,'Cooking'),(5,'Painting'),(6,'Karaoke'),(7,'Pottery');
+CREATE TABLE d1210_signups (signup_id INTEGER PRIMARY KEY, person_id INTEGER, activity_id INTEGER);
+INSERT INTO d1210_signups VALUES (1,1,2),(2,2,2),(3,3,2),(4,4,2),(5,5,2),(6,1,3),(7,2,3),(8,6,3),(9,7,3),(10,8,3),
+(11,3,1),(12,4,1),(13,9,1),(14,3,1),(15,5,4),(16,6,4),(17,7,4),(18,8,5),(19,9,6),(20,10,6);
+CREATE TABLE d1210_team_points (team_id INTEGER PRIMARY KEY, name TEXT, points INTEGER);
+INSERT INTO d1210_team_points VALUES (1,'Atlas',80),(2,'Boreal',75),(3,'Cobalt',75),(4,'Delta',70),(5,'Ember',60),(6,'Flux',60),(7,'Gamma',55),(8,'Helix',40);
+CREATE TABLE d1210_points_change (team_id INTEGER PRIMARY KEY, points_change INTEGER);
+INSERT INTO d1210_points_change VALUES (1,-10),(2,5),(3,0),(4,5),(5,20),(6,-5),(7,15);
 `;
