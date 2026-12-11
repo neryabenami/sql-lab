@@ -2131,4 +2131,20 @@ CREATE TABLE d1210_team_points (team_id INTEGER PRIMARY KEY, name TEXT, points I
 INSERT INTO d1210_team_points VALUES (1,'Atlas',80),(2,'Boreal',75),(3,'Cobalt',75),(4,'Delta',70),(5,'Ember',60),(6,'Flux',60),(7,'Gamma',55),(8,'Helix',40);
 CREATE TABLE d1210_points_change (team_id INTEGER PRIMARY KEY, points_change INTEGER);
 INSERT INTO d1210_points_change VALUES (1,-10),(2,5),(3,0),(4,5),(5,20),(6,-5),(7,15);
+-- 2026-12-11
+CREATE TABLE d1211_posts (post_id INTEGER PRIMARY KEY, user_id INTEGER, posted_at TEXT, body TEXT);
+INSERT INTO d1211_posts VALUES (1,101,'2026-11-01 00:00:00','Training day done #Marathon'),(2,102,'2026-11-03 08:15:00','Long run before work #Marathon'),(3,103,'2026-11-09 19:40:00','Race bib collected #Marathon'),(4,101,'2026-11-21 07:05:00','Finished the course #Marathon'),
+(5,104,'2026-11-02 09:00:00','Need caffeine #CoffeeTime'),(6,105,'2026-11-05 10:30:00','Flat white again #CoffeeTime'),(7,102,'2026-11-12 15:20:00','Second cup today #CoffeeTime'),
+(8,106,'2026-11-04 12:00:00','Unboxing my gadget #NewPhone'),(9,107,'2026-11-15 13:10:00','Camera test #NewPhone'),(10,104,'2026-11-30 23:59:59','Battery is great #NewPhone'),
+(11,108,'2026-11-06 06:30:00','Up before the sun #Sunrise'),(12,105,'2026-11-18 06:45:00','Golden light over the bay #Sunrise'),(13,109,'2026-11-25 06:20:00','Quiet morning #Sunrise'),
+(14,110,'2026-11-10 21:00:00','Late dinner #Foodie'),(15,103,'2026-11-11 18:00:00','Just thinking out loud'),(16,106,'2026-10-31 23:59:59','Last coffee of October #CoffeeTime'),
+(17,107,'2026-12-01 00:00:00','December begins #CoffeeTime'),(18,108,'2026-10-15 10:00:00','Old news #Foodie'),(19,101,'2026-12-03 10:00:00','Winter menu #Foodie');
+CREATE TABLE d1211_hosts (host_id INTEGER PRIMARY KEY, name TEXT, gender TEXT, nationality TEXT);
+INSERT INTO d1211_hosts VALUES (1,'Noa','F','Israel'),(2,'Dan','M','Israel'),(3,'Eli','M','Spain'),(4,'Mia','F','Spain'),(5,'Omar','M','Egypt'),(6,'Yael','F',NULL);
+CREATE TABLE d1211_guests (guest_id INTEGER PRIMARY KEY, name TEXT, gender TEXT, nationality TEXT);
+INSERT INTO d1211_guests VALUES (1,'Lior','F','Israel'),(2,'Amit','M','Israel'),(3,'Tal','F','Israel'),(4,'Carlos','M','Spain'),(5,'Sara','F','Spain'),(6,'Ben','M','France'),(7,'Dina','F',NULL),(8,'Ali','M','Egypt'),(9,'Gal','M','Israel');
+CREATE TABLE d1211_bookings (booking_id INTEGER PRIMARY KEY, host_id INTEGER, guest_id INTEGER);
+INSERT INTO d1211_bookings VALUES (1,1,1),(2,1,2),(3,3,4),(4,5,8),(5,2,1),(6,6,7);
+CREATE TABLE d1211_secret_santa (giver_id INTEGER PRIMARY KEY, receiver_id INTEGER, gift_value INTEGER);
+INSERT INTO d1211_secret_santa VALUES (1,2,20),(2,3,30),(3,1,25),(4,5,40),(5,4,15),(6,7,10),(7,8,12),(8,9,18),(9,6,20),(10,11,35),(11,10,20),(12,13,50),(13,14,5);
 `;
