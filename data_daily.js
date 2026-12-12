@@ -2147,4 +2147,19 @@ CREATE TABLE d1211_bookings (booking_id INTEGER PRIMARY KEY, host_id INTEGER, gu
 INSERT INTO d1211_bookings VALUES (1,1,1),(2,1,2),(3,3,4),(4,5,8),(5,2,1),(6,6,7);
 CREATE TABLE d1211_secret_santa (giver_id INTEGER PRIMARY KEY, receiver_id INTEGER, gift_value INTEGER);
 INSERT INTO d1211_secret_santa VALUES (1,2,20),(2,3,30),(3,1,25),(4,5,40),(5,4,15),(6,7,10),(7,8,12),(8,9,18),(9,6,20),(10,11,35),(11,10,20),(12,13,50),(13,14,5);
+-- 2026-12-12
+CREATE TABLE d1212_olympic_entries (entry_id INTEGER PRIMARY KEY, athlete_id INTEGER, games TEXT, sport TEXT);
+INSERT INTO d1212_olympic_entries VALUES (1,1,'2012 Summer','Swimming'),(2,1,'2012 Summer','Relay'),(3,2,'2012 Summer','Running'),(4,3,'2012 Summer','Swimming'),(5,4,'2012 Summer','Judo'),(6,5,'2012 Summer','Judo'),
+(7,1,'2016 Summer','Swimming'),(8,2,'2016 Summer','Running'),(9,3,'2016 Summer','Swimming'),(10,8,'2016 Summer','Fencing'),(11,9,'2016 Summer','Fencing'),(12,9,'2016 Summer','Relay'),
+(13,6,'2014 Winter','Ski'),(14,6,'2014 Winter','Biathlon'),(15,6,'2014 Winter','Relay'),(16,7,'2014 Winter','Ski'),(17,7,'2014 Winter','Biathlon'),(18,7,'2014 Winter','Relay'),(19,2,'2014 Winter','Ski'),(20,2,'2014 Winter','Biathlon'),
+(21,6,'2018 Winter','Ski'),(22,7,'2018 Winter','Ski'),(23,10,'2018 Winter','Skating'),(24,11,'2018 Winter','Skating');
+CREATE TABLE d1212_charges (charge_id INTEGER PRIMARY KEY, customer_id INTEGER, status TEXT, created_at TEXT);
+INSERT INTO d1212_charges VALUES (1,1,'failed','2026-03-01 10:00:00'),(2,1,'failed','2026-03-01 10:05:00'),(3,1,'succeeded','2026-03-01 10:20:00'),(4,1,'failed','2026-03-02 09:00:00'),
+(5,2,'succeeded','2026-03-01 09:00:00'),(6,2,'failed','2026-03-01 09:10:00'),(7,2,'succeeded','2026-03-01 09:12:00'),
+(8,3,'failed','2026-03-01 12:00:00'),
+(9,4,'failed','2026-03-01 23:50:00'),(10,4,'succeeded','2026-03-02 00:20:00'),
+(11,5,'failed','2026-03-03 08:00:00'),(12,5,'succeeded','2026-03-03 08:30:00'),(13,5,'failed','2026-03-03 08:40:00'),(14,5,'succeeded','2026-03-03 09:40:00'),
+(15,6,'succeeded','2026-03-03 11:00:00');
+CREATE TABLE d1212_org (emp_id INTEGER PRIMARY KEY, name TEXT, manager_id INTEGER, salary INTEGER);
+INSERT INTO d1212_org VALUES (1,'Dana',NULL,20000),(2,'Eyal',1,15000),(3,'Gil',1,14000),(4,'Hila',1,11000),(5,'Itay',2,9000),(6,'Lior',2,9000),(7,'Maya',3,9000),(8,'Noam',3,8000),(9,'Omer',5,6000),(10,'Pnina',5,6000),(11,'Ron',9,5000),(12,'Shir',4,7000);
 `;
