@@ -2162,4 +2162,22 @@ INSERT INTO d1212_charges VALUES (1,1,'failed','2026-03-01 10:00:00'),(2,1,'fail
 (15,6,'succeeded','2026-03-03 11:00:00');
 CREATE TABLE d1212_org (emp_id INTEGER PRIMARY KEY, name TEXT, manager_id INTEGER, salary INTEGER);
 INSERT INTO d1212_org VALUES (1,'Dana',NULL,20000),(2,'Eyal',1,15000),(3,'Gil',1,14000),(4,'Hila',1,11000),(5,'Itay',2,9000),(6,'Lior',2,9000),(7,'Maya',3,9000),(8,'Noam',3,8000),(9,'Omer',5,6000),(10,'Pnina',5,6000),(11,'Ron',9,5000),(12,'Shir',4,7000);
+-- 2026-12-13
+CREATE TABLE d1213_listings (listing_id INTEGER PRIMARY KEY, city TEXT, price INTEGER);
+INSERT INTO d1213_listings VALUES (1,'Haifa',400),(2,'Haifa',450),(3,'Haifa',500),(4,'Tel Aviv',900),(5,'Tel Aviv',1100),(6,'Tel Aviv',1000),(7,'Tel Aviv',700),(8,'Jerusalem',560),(9,'Jerusalem',580),(10,'Jerusalem',NULL),(11,'Eilat',300),(12,'Eilat',350),(13,'Beer Sheva',350),(14,'Beer Sheva',400),(15,'Beer Sheva',380),(16,'Beer Sheva',420),(17,'Netanya',600),(18,'Netanya',640),(19,'Netanya',560);
+CREATE TABLE d1213_vars (name TEXT PRIMARY KEY, value INTEGER);
+INSERT INTO d1213_vars VALUES ('x',66),('y',77),('z',-5),('w',66),('t',0);
+CREATE TABLE d1213_exprs (left_operand TEXT, operator TEXT, right_operand TEXT);
+INSERT INTO d1213_exprs VALUES ('x','>','y'),('x','<','y'),('x','=','y'),('y','>','x'),('y','<','x'),('x','=','x'),('x','=','w'),('z','<','t'),('t','>','z'),('z','=','t');
+CREATE TABLE d1213_ct (transaction_id INTEGER PRIMARY KEY, customer_id INTEGER, transaction_date TEXT, amount INTEGER, transaction_type TEXT);
+INSERT INTO d1213_ct VALUES
+(1,1,'2026-01-05',120,'purchase'),(2,1,'2026-01-20',80,'purchase'),(3,1,'2026-02-10',200,'purchase'),(4,1,'2026-03-01',60,'purchase'),(5,1,'2026-03-20',90,'purchase'),(6,1,'2026-03-25',80,'refund'),
+(7,2,'2026-01-02',50,'purchase'),(8,2,'2026-01-10',70,'purchase'),(9,2,'2026-01-25',65,'purchase'),
+(10,3,'2026-02-01',300,'purchase'),(11,3,'2026-02-15',150,'purchase'),(12,3,'2026-03-03',100,'purchase'),
+(13,4,'2026-01-10',40,'purchase'),(14,4,'2026-02-10',45,'purchase'),(15,4,'2026-03-10',55,'purchase'),(16,4,'2026-04-10',35,'purchase'),(17,4,'2026-04-20',40,'refund'),
+(18,5,'2026-01-01',90,'purchase'),(19,5,'2026-03-15',110,'purchase'),(20,5,'2026-03-16',30,'refund'),
+(21,6,'2026-01-03',20,'purchase'),(22,6,'2026-01-30',25,'purchase'),(23,6,'2026-02-20',30,'purchase'),(24,6,'2026-03-10',35,'purchase'),(25,6,'2026-04-05',45,'purchase'),(26,6,'2026-04-08',20,'refund'),
+(27,7,'2026-01-05',60,'purchase'),(28,7,'2026-02-05',60,'purchase'),(29,7,'2026-03-05',60,'purchase'),(30,7,'2026-03-10',60,'refund'),(31,7,'2026-03-11',60,'refund'),
+(32,8,'2026-04-01',75,'purchase'),(33,8,'2026-04-15',80,'purchase'),(34,8,'2026-04-30',85,'purchase'),
+(35,9,'2026-02-01',500,'refund'),(36,9,'2026-02-05',40,'purchase'),(37,9,'2026-03-20',45,'purchase'),(38,9,'2026-03-25',55,'purchase');
 `;
