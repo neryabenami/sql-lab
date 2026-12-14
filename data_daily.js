@@ -2180,4 +2180,23 @@ INSERT INTO d1213_ct VALUES
 (27,7,'2026-01-05',60,'purchase'),(28,7,'2026-02-05',60,'purchase'),(29,7,'2026-03-05',60,'purchase'),(30,7,'2026-03-10',60,'refund'),(31,7,'2026-03-11',60,'refund'),
 (32,8,'2026-04-01',75,'purchase'),(33,8,'2026-04-15',80,'purchase'),(34,8,'2026-04-30',85,'purchase'),
 (35,9,'2026-02-01',500,'refund'),(36,9,'2026-02-05',40,'purchase'),(37,9,'2026-03-20',45,'purchase'),(38,9,'2026-03-25',55,'purchase');
+-- 2026-12-14
+CREATE TABLE d1214_commits (commit_id INTEGER PRIMARY KEY, author TEXT, repo TEXT, commit_date TEXT, lines_changed INTEGER);
+INSERT INTO d1214_commits VALUES
+(1,'noa','api','2026-10-30',40),(2,'noa','web','2026-10-31',15),(3,'noa','api','2026-11-01',60),(4,'noa','api','2026-11-12',22),(5,'noa','infra','2026-11-28',9),
+(6,'ido','web','2026-11-02',120),(7,'ido','web','2026-11-03',35),(8,'ido','web','2026-11-20',18),(9,'ido','docs','2026-11-30',5),
+(10,'maya','api','2026-11-05',70),(11,'maya','infra','2026-11-06',44),(12,'maya','docs','2026-11-15',12),(13,'maya','api','2026-11-29',31),
+(14,'tal','api','2026-10-15',200),(15,'tal','api','2026-10-20',90),(16,'tal','web','2026-10-31',66),
+(17,'gil','docs','2026-11-10',8),(18,'gil','web','2026-11-30',27),(19,'lior','infra','2026-11-07',52),(20,'lior','infra','2026-11-08',14),(21,'lior','api','2026-11-09',33),(22,'lior','api','2026-11-30',71);
+CREATE TABLE d1214_countries (name TEXT, country_code TEXT);
+INSERT INTO d1214_countries VALUES ('Peru','51'),('Israel','972'),('Chile','56'),('Spain','34'),('Kenya','254');
+CREATE TABLE d1214_people (id INTEGER PRIMARY KEY, name TEXT, phone_number TEXT);
+INSERT INTO d1214_people VALUES
+(1,'Ana','51-5550101'),(2,'Beni','972-5550102'),(3,'Carla','56-5550103'),(4,'Dov','972-5550104'),(5,'Elena','34-5550105'),(6,'Felipe','51-5550106'),(7,'Gad','254-5550107'),(8,'Hana','34-5550108');
+CREATE TABLE d1214_calls (caller_id INTEGER, callee_id INTEGER, duration INTEGER);
+INSERT INTO d1214_calls VALUES
+(1,2,60),(1,3,45),(2,4,20),(4,2,15),(3,5,30),(5,8,25),(6,7,50),(7,1,10),(8,5,35),(6,4,40),(2,5,12),(3,6,55);
+CREATE TABLE d1214_staff (staff_id INTEGER PRIMARY KEY, role TEXT, name TEXT);
+INSERT INTO d1214_staff VALUES
+(101,'nurse','Rina'),(102,'doctor','Amit'),(103,'nurse','Shir'),(104,'admin','Yael'),(105,'doctor','Eli'),(106,'nurse','Dana'),(107,'admin','Oren'),(108,'nurse','Uri'),(109,'doctor','Lea'),(110,'doctor','Zvi');
 `;
