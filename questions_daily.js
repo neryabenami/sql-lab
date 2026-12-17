@@ -8134,6 +8134,34 @@ HAVING COUNT(*) >= 3;`,
     solution: `WITH m AS (SELECT t.account_id, CAST(substr(t.day, 1, 4) AS INTEGER) * 12 + CAST(substr(t.day, 6, 2) AS INTEGER) AS mi FROM d1216_transactions t JOIN d1216_accounts a ON a.account_id = t.account_id WHERE t.type = 'Creditor' GROUP BY t.account_id, substr(t.day, 1, 7), a.max_income HAVING SUM(t.amount) > a.max_income), l AS (SELECT account_id, mi, LAG(mi) OVER (PARTITION BY account_id ORDER BY mi) AS prev FROM m) SELECT DISTINCT account_id FROM l WHERE mi - prev = 1;`,
     ordered: false,
   },
+  // ===== 2026-12-17 =====
+  {
+    id: 'd20261217_b1', level: 'basic', added: '2026-12-17', source: 'LeetCode', company: '',
+    ref: 'Sales Analysis III', url: 'https://leetcode.com/problems/sales-analysis-iii/',
+    title: 'מוצרים שנמכרו רק בדצמבר', tables: ['d1217_items', 'd1217_orders'],
+    prompt: `בטבלה d1217_items יש פריטי חנות, ובטבלה d1217_orders כל שורה היא מכירה של פריט בתאריך order_date (בפורמט YYYY-MM-DD). מצאו את הפריטים שנמכרו לפחות פעם אחת, וכל המכירות שלהם התרחשו בדצמבר 2026 בלבד (מ-2026-12-01 עד 2026-12-31 כולל). החזירו את העמודות item_id ו-item_name. הסדר חופשי.`,
+    hint: `חשבו לכל פריט מתי הייתה המכירה הראשונה שלו ומתי האחרונה שלו. שני התאריכים האלה צריכים ליפול בתוך החודש, ופריט בלי מכירות בכלל לא נכלל.`,
+    solution: `SELECT i.item_id, i.item_name FROM d1217_items i JOIN d1217_orders o ON o.item_id = i.item_id GROUP BY i.item_id, i.item_name HAVING MIN(o.order_date) >= '2026-12-01' AND MAX(o.order_date) <= '2026-12-31';`,
+    ordered: false,
+  },
+  {
+    id: 'd20261217_i1', level: 'intermediate', added: '2026-12-17', source: 'LeetCode', company: '',
+    ref: 'Grand Slam Titles', url: 'https://leetcode.com/problems/grand-slam-titles/',
+    title: 'מספר התארים של כל שחקן', tables: ['d1217_players', 'd1217_majors'],
+    prompt: `בטבלה d1217_majors יש לכל עונה (season) ארבע עמודות, ובכל אחת מזהה השחקן שזכה באליפות המתאימה באותה עונה: australian_winner, french_winner, wimbledon_winner, us_winner. ערך ריק אומר שהאליפות בוטלה. בטבלה d1217_players יש את שמות השחקנים. החזירו לכל שחקן שזכה לפחות פעם אחת את העמודות player_id, player_name ו-titles (סך כל הזכיות שלו בכל האליפויות והעונות). הסדר חופשי.`,
+    hint: `כל זכייה נמצאת בעמודה אחרת באותה שורה. חשבו איך לקבל רשימה אחת ארוכה שבה כל שורה היא זכייה בודדת של שחקן, ורק אז לספור לכל שחקן. שימו לב שזכייה חוזרת של אותו שחקן באותה עונה צריכה להיספר.`,
+    solution: `SELECT p.player_id, p.player_name, COUNT(*) AS titles FROM (SELECT australian_winner AS pid FROM d1217_majors UNION ALL SELECT french_winner FROM d1217_majors UNION ALL SELECT wimbledon_winner FROM d1217_majors UNION ALL SELECT us_winner FROM d1217_majors) w JOIN d1217_players p ON p.player_id = w.pid GROUP BY p.player_id, p.player_name;`,
+    ordered: false,
+  },
+  {
+    id: 'd20261217_a1', level: 'advanced', added: '2026-12-17', source: 'StrataScratch', company: 'LinkedIn',
+    ref: 'Risky Projects', url: 'https://platform.stratascratch.com/coding/10304-risky-projects',
+    title: 'פרויקטים שחורגים מהתקציב', tables: ['d1217_staff', 'd1217_projects', 'd1217_assign'],
+    prompt: `בטבלה d1217_staff יש עובדים עם שכר שנתי (yearly_salary), בטבלה d1217_projects יש פרויקטים עם תאריכי התחלה וסיום (שניהם כלולים בספירת הימים) ותקציב, ובטבלה d1217_assign מופיע אחוז ההקצאה (alloc_pct) של כל עובד בכל פרויקט שהוא משובץ בו, לאורך כל משך הפרויקט. עלות עובד בפרויקט היא השכר השנתי חלקי 365, כפול מספר ימי הפרויקט, כפול אחוז ההקצאה חלקי 100. עלות הפרויקט היא סכום עלויות העובדים המשובצים אליו. החזירו את הפרויקטים שעלותם גדולה ממש מהתקציב, בעמודות title, budget ו-cost (העלות מעוגלת לשתי ספרות אחרי הנקודה). הסדר חופשי.`,
+    hint: `קודם חשבו לכל פרויקט כמה ימים הוא נמשך, ואז מה עולה כל שיבוץ בנפרד. אחרי שמסכמים את העלויות לכל פרויקט, משווים לתקציב. פרויקט שאין בו עובדים אינו חורג.`,
+    solution: `SELECT p.title, p.budget, ROUND(SUM(s.yearly_salary / 365.0 * (julianday(p.end_date) - julianday(p.start_date) + 1) * a.alloc_pct / 100.0), 2) AS cost FROM d1217_projects p JOIN d1217_assign a ON a.project_id = p.project_id JOIN d1217_staff s ON s.emp_id = a.emp_id GROUP BY p.project_id, p.title, p.budget HAVING SUM(s.yearly_salary / 365.0 * (julianday(p.end_date) - julianday(p.start_date) + 1) * a.alloc_pct / 100.0) > p.budget;`,
+    ordered: false,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);

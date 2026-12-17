@@ -2221,4 +2221,19 @@ CREATE TABLE d1216_accounts (account_id INTEGER PRIMARY KEY, max_income INTEGER)
 INSERT INTO d1216_accounts VALUES (1,1000),(2,1000),(3,2000),(4,500),(5,800),(6,1000),(7,100),(8,300);
 CREATE TABLE d1216_transactions (tx_id INTEGER PRIMARY KEY, account_id INTEGER, type TEXT, amount INTEGER, day TEXT);
 INSERT INTO d1216_transactions VALUES (1,1,'Creditor',600,'2026-01-05'),(2,1,'Creditor',500,'2026-01-20'),(3,1,'Creditor',1200,'2026-02-10'),(4,1,'Debtor',5000,'2026-03-03'),(5,2,'Creditor',1500,'2026-01-09'),(6,2,'Creditor',800,'2026-02-11'),(7,2,'Creditor',1600,'2026-03-12'),(8,3,'Creditor',3000,'2025-12-15'),(9,3,'Creditor',2001,'2026-01-02'),(10,4,'Creditor',500,'2026-01-14'),(11,4,'Creditor',500,'2026-02-14'),(12,5,'Creditor',900,'2026-01-08'),(13,5,'Debtor',9999,'2026-02-08'),(14,5,'Creditor',900,'2026-03-08'),(15,6,'Creditor',1100,'2026-04-01'),(16,6,'Creditor',1100,'2026-05-01'),(17,6,'Creditor',1100,'2026-06-30'),(18,8,'Creditor',200,'2026-01-03'),(19,8,'Creditor',200,'2026-01-29'),(20,8,'Creditor',350,'2026-02-17');
+-- 2026-12-17
+CREATE TABLE d1217_items (item_id INTEGER PRIMARY KEY, item_name TEXT, price INTEGER);
+INSERT INTO d1217_items VALUES (1,'Latte Mug',45),(2,'Tea Sampler',60),(3,'Gift Card',100),(4,'Coffee Grinder',250),(5,'Advent Calendar',80),(6,'Wool Scarf',120),(7,'Candle Set',70);
+CREATE TABLE d1217_orders (order_id INTEGER PRIMARY KEY, item_id INTEGER, order_date TEXT);
+INSERT INTO d1217_orders VALUES (1,1,'2026-12-01'),(2,1,'2026-12-31'),(3,2,'2026-11-30'),(4,2,'2026-12-05'),(5,3,'2026-12-12'),(6,5,'2027-01-01'),(7,6,'2026-12-15'),(8,6,'2027-01-02'),(9,7,'2026-12-31'),(10,7,'2026-12-31'),(11,3,'2026-12-20');
+CREATE TABLE d1217_players (player_id INTEGER PRIMARY KEY, player_name TEXT);
+INSERT INTO d1217_players VALUES (1,'Dana'),(2,'Omer'),(3,'Lior'),(4,'Noa'),(5,'Yael'),(6,'Gil');
+CREATE TABLE d1217_majors (season INTEGER PRIMARY KEY, australian_winner INTEGER, french_winner INTEGER, wimbledon_winner INTEGER, us_winner INTEGER);
+INSERT INTO d1217_majors VALUES (2019,1,2,1,3),(2020,1,NULL,NULL,2),(2021,3,2,1,1),(2022,1,2,2,3),(2023,3,2,1,1),(2024,2,2,3,1);
+CREATE TABLE d1217_staff (emp_id INTEGER PRIMARY KEY, emp_name TEXT, yearly_salary INTEGER);
+INSERT INTO d1217_staff VALUES (1,'Avi',73000),(2,'Bat',109500),(3,'Carmel',54750),(4,'Dov',146000),(5,'Eden',91250);
+CREATE TABLE d1217_projects (project_id INTEGER PRIMARY KEY, title TEXT, start_date TEXT, end_date TEXT, budget INTEGER);
+INSERT INTO d1217_projects VALUES (1,'Atlas','2026-01-01','2026-03-31',40000),(2,'Beacon','2026-02-01','2026-02-28',12000),(3,'Comet','2026-04-01','2026-06-29',25000),(4,'Delta','2026-05-01','2026-05-10',5000),(5,'Echo','2026-07-01','2026-07-31',9000);
+CREATE TABLE d1217_assign (emp_id INTEGER, project_id INTEGER, alloc_pct INTEGER);
+INSERT INTO d1217_assign VALUES (1,1,100),(2,1,50),(4,1,100),(2,2,50),(3,2,100),(5,2,100),(1,3,100),(4,3,50),(5,3,100),(3,4,100),(1,5,50);
 `;
