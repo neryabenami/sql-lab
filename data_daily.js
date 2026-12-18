@@ -2236,4 +2236,15 @@ CREATE TABLE d1217_projects (project_id INTEGER PRIMARY KEY, title TEXT, start_d
 INSERT INTO d1217_projects VALUES (1,'Atlas','2026-01-01','2026-03-31',40000),(2,'Beacon','2026-02-01','2026-02-28',12000),(3,'Comet','2026-04-01','2026-06-29',25000),(4,'Delta','2026-05-01','2026-05-10',5000),(5,'Echo','2026-07-01','2026-07-31',9000);
 CREATE TABLE d1217_assign (emp_id INTEGER, project_id INTEGER, alloc_pct INTEGER);
 INSERT INTO d1217_assign VALUES (1,1,100),(2,1,50),(4,1,100),(2,2,50),(3,2,100),(5,2,100),(1,3,100),(4,3,50),(5,3,100),(3,4,100),(1,5,50);
+-- 2026-12-18
+CREATE TABLE d1218_pupils (pupil_id INTEGER PRIMARY KEY, pupil_name TEXT, score INTEGER);
+INSERT INTO d1218_pupils VALUES (1,'Bobby',82),(2,'Amanda',91),(3,'Robby',76),(4,'Dana',75),(5,'Wanda',88),(6,'Hannah',79),(7,'Yoav',64),(8,'Ronit',NULL),(9,'Lior',95),(10,'Sandy',77),(11,'Randy',90),(12,'Mandy',76),(13,'Gali',81),(14,'Tamar',70),(15,'Moran',100);
+CREATE TABLE d1218_listens (listen_id INTEGER PRIMARY KEY, user_id INTEGER, started_at TEXT, ended_at TEXT);
+INSERT INTO d1218_listens VALUES (1,1,'2026-12-01 08:00:00','2026-12-01 08:30:00'),(2,1,'2026-12-01 09:00:00','2026-12-01 09:45:00'),(3,1,'2026-12-02 18:00:00','2026-12-02 18:20:00'),(4,2,'2026-12-01 08:10:00','2026-12-01 08:40:00'),(5,2,'2026-12-03 07:00:00','2026-12-03 07:50:00'),(6,3,'2026-12-01 12:00:00','2026-12-01 12:15:00'),(7,3,'2026-12-01 12:15:00','2026-12-01 13:00:00'),(8,4,'2026-12-04 21:00:00','2026-12-04 22:00:00'),(9,1,'2026-12-05 06:00:00','2026-12-05 06:10:00');
+CREATE TABLE d1218_sponsor_spots (spot_id INTEGER PRIMARY KEY, user_id INTEGER, played_at TEXT);
+INSERT INTO d1218_sponsor_spots VALUES (1,1,'2026-12-01 08:15:00'),(2,1,'2026-12-01 09:45:00'),(3,2,'2026-12-01 08:09:59'),(4,2,'2026-12-03 07:20:00'),(5,2,'2026-12-03 07:21:00'),(6,3,'2026-12-01 12:15:00'),(7,3,'2026-12-01 13:00:01'),(8,1,'2026-12-02 18:00:00'),(9,4,'2026-12-04 20:59:59'),(10,2,'2026-12-01 12:30:00'),(11,1,'2026-12-05 06:11:00');
+CREATE TABLE d1218_lots (lot_id INTEGER PRIMARY KEY, item TEXT, received_date TEXT, qty INTEGER, unit_cost REAL);
+INSERT INTO d1218_lots VALUES (1,'widget','2026-11-01',10,5.0),(2,'widget','2026-11-10',20,6.5),(3,'widget','2026-11-20',15,7.0),(4,'gadget','2026-11-05',8,12.0),(5,'gadget','2026-11-25',12,10.0),(6,'bolt','2026-11-02',100,0.25);
+CREATE TABLE d1218_issues (issue_id INTEGER PRIMARY KEY, item TEXT, issue_date TEXT, qty INTEGER);
+INSERT INTO d1218_issues VALUES (1,'widget','2026-11-12',8),(2,'gadget','2026-11-26',6),(3,'widget','2026-11-22',12),(4,'widget','2026-11-23',10),(5,'gadget','2026-11-27',5),(6,'bolt','2026-12-01',40),(7,'widget','2026-12-02',5),(8,'bolt','2026-12-03',60),(9,'gadget','2026-12-04',3);
 `;

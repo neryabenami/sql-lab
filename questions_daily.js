@@ -8162,6 +8162,33 @@ HAVING COUNT(*) >= 3;`,
     solution: `SELECT p.title, p.budget, ROUND(SUM(s.yearly_salary / 365.0 * (julianday(p.end_date) - julianday(p.start_date) + 1) * a.alloc_pct / 100.0), 2) AS cost FROM d1217_projects p JOIN d1217_assign a ON a.project_id = p.project_id JOIN d1217_staff s ON s.emp_id = a.emp_id GROUP BY p.project_id, p.title, p.budget HAVING SUM(s.yearly_salary / 365.0 * (julianday(p.end_date) - julianday(p.start_date) + 1) * a.alloc_pct / 100.0) > p.budget;`,
     ordered: false,
   },
+  {
+    id: 'd20261218_b1', level: 'basic', added: '2026-12-18', source: 'HackerRank', company: '',
+    ref: 'Higher Than 75 Marks', url: 'https://www.hackerrank.com/challenges/more-than-75-marks/problem',
+    title: 'תלמידים עם ציון גבוה, ממוינים לפי סוף השם', tables: ['d1218_pupils'],
+    prompt: `בטבלה d1218_pupils יש תלמידים עם שם (pupil_name) וציון (score). לתלמידים מסוימים עדיין אין ציון. החזירו את התלמידים שציונם גבוה ממש מ-75, בעמודות pupil_name ו-score. מיינו לפי שלושת התווים האחרונים של השם בסדר אלפביתי עולה, ובשוויון לפי pupil_id בסדר עולה.`,
+    hint: `חשבו איזה חלק מהשם קובע את הסדר, ואיך אפשר לחלץ אותו מסוף המחרוזת. אחרי שהקריטריון הראשי של המיון ברור, חשבו מה קורה כששני שמות מסתיימים באותן אותיות.`,
+    solution: `SELECT pupil_name, score FROM d1218_pupils WHERE score > 75 ORDER BY SUBSTR(pupil_name, -3), pupil_id;`,
+    ordered: true,
+  },
+  {
+    id: 'd20261218_i1', level: 'intermediate', added: '2026-12-18', source: 'LeetCode', company: 'Amazon',
+    ref: 'Ad-Free Sessions', url: 'https://leetcode.com/problems/ad-free-sessions/',
+    title: 'האזנות בלי פרסומות', tables: ['d1218_listens', 'd1218_sponsor_spots'],
+    prompt: `בטבלה d1218_listens כל שורה היא האזנה של משתמש לפודקסט, מרגע started_at ועד ended_at (פורמט YYYY-MM-DD HH:MM:SS, שני הקצוות כלולים). בטבלה d1218_sponsor_spots כל שורה היא פרסומת שהושמעה למשתמש מסוים ברגע played_at. פרסומת נחשבת כמי ששייכת להאזנה רק אם היא הושמעה לאותו משתמש ברגע שנמצא בתוך טווח ההאזנה, כולל שני הקצוות. החזירו את listen_id של כל ההאזנות שלא הושמעה בהן אף פרסומת. הסדר חופשי.`,
+    hint: `בדקו לכל האזנה אם קיימת פרסומת של אותו משתמש שזמנה נופל בתוך הטווח. שימו לב לפרסומות של משתמשים אחרים ולפרסומות שנופלות בדיוק על גבול ההאזנה.`,
+    solution: `SELECT l.listen_id FROM d1218_listens l WHERE NOT EXISTS (SELECT 1 FROM d1218_sponsor_spots s WHERE s.user_id = l.user_id AND s.played_at BETWEEN l.started_at AND l.ended_at);`,
+    ordered: false,
+  },
+  {
+    id: 'd20261218_a1', level: 'advanced', added: '2026-12-18', source: 'SQLAuthority', company: '',
+    ref: 'FIFO Inventory Costing in T-SQL: Match Sales to Lots', url: 'https://blog.sqlauthority.com/2009/04/01/fifo-inventory-costing-in-t-sql-matching-sales-to-purchase-lots/',
+    title: 'עלות מלאי לפי כניסה ראשונה יוצאת ראשונה', tables: ['d1218_lots', 'd1218_issues'],
+    prompt: `בטבלה d1218_lots יש אצוות מלאי שהתקבלו במחסן: פריט (item), תאריך קבלה (received_date), כמות (qty) ועלות ליחידה (unit_cost). בטבלה d1218_issues יש הוצאות של פריטים מהמחסן: תאריך (issue_date) וכמות (qty). בכל פריט, ההוצאות נשלפות מהמלאי לפי כלל "נכנס ראשון יוצא ראשון": ההוצאות נסדרות לפי issue_date ובשוויון לפי issue_id, והן צורכות את היחידות מהאצווה הוותיקה ביותר שנותרו בה יחידות (לפי received_date ובשוויון לפי lot_id), ואחר כך מהאצווה הבאה. הוצאה אחת יכולה להשתרע על כמה אצוות. כל אצווה התקבלה לפני ההוצאות שצורכות ממנה, והמלאי תמיד מספיק. החזירו לכל הוצאה את העלות הכוללת שלה, בעמודות issue_id, item ו-cost (מעוגל לשתי ספרות אחרי הנקודה). הסדר חופשי.`,
+    hint: `דמיינו את כל היחידות של כל פריט בשורה אחת ארוכה לפי סדר הכניסה, ואת כל ההוצאות בשורה אחרת לפי סדר היציאה. חשבו לכל אצווה ולכל הוצאה באיזה טווח של יחידות היא נמצאת, וכמה יחידות משותפות יש לכל זוג.`,
+    solution: `WITH l AS (SELECT item, unit_cost, SUM(qty) OVER (PARTITION BY item ORDER BY received_date, lot_id) AS hi, SUM(qty) OVER (PARTITION BY item ORDER BY received_date, lot_id) - qty AS lo FROM d1218_lots), s AS (SELECT issue_id, item, SUM(qty) OVER (PARTITION BY item ORDER BY issue_date, issue_id) AS hi, SUM(qty) OVER (PARTITION BY item ORDER BY issue_date, issue_id) - qty AS lo FROM d1218_issues) SELECT s.issue_id, s.item, ROUND(SUM((MIN(s.hi, l.hi) - MAX(s.lo, l.lo)) * l.unit_cost), 2) AS cost FROM s JOIN l ON l.item = s.item AND s.lo < l.hi AND l.lo < s.hi GROUP BY s.issue_id, s.item;`,
+    ordered: false,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);
