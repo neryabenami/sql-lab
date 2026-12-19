@@ -8189,6 +8189,58 @@ HAVING COUNT(*) >= 3;`,
     solution: `WITH l AS (SELECT item, unit_cost, SUM(qty) OVER (PARTITION BY item ORDER BY received_date, lot_id) AS hi, SUM(qty) OVER (PARTITION BY item ORDER BY received_date, lot_id) - qty AS lo FROM d1218_lots), s AS (SELECT issue_id, item, SUM(qty) OVER (PARTITION BY item ORDER BY issue_date, issue_id) AS hi, SUM(qty) OVER (PARTITION BY item ORDER BY issue_date, issue_id) - qty AS lo FROM d1218_issues) SELECT s.issue_id, s.item, ROUND(SUM((MIN(s.hi, l.hi) - MAX(s.lo, l.lo)) * l.unit_cost), 2) AS cost FROM s JOIN l ON l.item = s.item AND s.lo < l.hi AND l.lo < s.hi GROUP BY s.issue_id, s.item;`,
     ordered: false,
   },
+  // ===== 2026-12-19 =====
+  {
+    id: 'd20261219_b1', level: 'basic', added: '2026-12-19', source: 'GitHub', company: '',
+    ref: 'Horizontal Sorting', url: 'https://github.com/Ephemeral-Ahsan/Complex-SQL-Practice-for-Interview',
+    title: 'מיון ציונים לאורך השורה', tables: ['d1219_judge_scores'],
+    prompt: `בטבלה d1219_judge_scores כל שורה היא הופעה בתחרות ריקוד, ובה שלושה ציונים של שלושה שופטים (score_a, score_b, score_c). לכל הופעה החזירו את שלושת הציונים שלה ממוינים מהנמוך לגבוה, בעמודות entry_id, low (הציון הנמוך ביותר), middle (הציון האמצעי) ו-high (הציון הגבוה ביותר). אם יש ציונים שווים, הם נספרים כל אחד בנפרד (למשל הופעה עם הציונים 5, 5, 9 מניבה 5, 5, 9). הסדר חופשי.`,
+    hint: `הנתונים שאתם צריכים נמצאים כולם באותה שורה, ולא בשורות שונות. חשבו איך מוצאים את הקטן ואת הגדול משלושה ערכים, ואיך אפשר להגיע מהם אל הערך השלישי.`,
+    solution: `SELECT entry_id,
+  MIN(score_a, score_b, score_c) AS low,
+  score_a + score_b + score_c - MIN(score_a, score_b, score_c) - MAX(score_a, score_b, score_c) AS middle,
+  MAX(score_a, score_b, score_c) AS high
+FROM d1219_judge_scores;`,
+    ordered: false,
+  },
+  {
+    id: 'd20261219_i1', level: 'intermediate', added: '2026-12-19', source: 'LeetCode', company: '',
+    ref: 'Find Zombie Sessions', url: 'https://github.com/doocs/leetcode/blob/main/solution/3600-3699/3673.Find%20Zombie%20Sessions/README_EN.md',
+    title: 'סשנים חשודים באפליקציית חדשות', tables: ['d1219_app_log'],
+    prompt: `בטבלה d1219_app_log יש אירועים באפליקציית חדשות: כל אירוע שייך לסשן (session_id) ולמשתמש, ויש לו זמן (event_ts, פורמט YYYY-MM-DD HH:MM:SS) וסוג (event_type): open, tap, swipe, buy או close. בעמודה amount יש סכום רק באירועי buy. אורך סשן הוא ההפרש בדקות שלמות בין האירוע המוקדם ביותר בו לאחרון. סשן נחשב חשוד רק אם כל התנאים מתקיימים: אורכו גדול ממש מ-30 דקות; יש בו לפחות 5 אירועי swipe; מספר אירועי ה-tap קטן ממש מ-20% ממספר אירועי ה-swipe; ואין בו אף אירוע buy. החזירו session_id, user_id, אורך הסשן בדקות (duration_min) ומספר אירועי ה-swipe (swipe_count). מיינו לפי swipe_count בסדר יורד, ובשוויון לפי session_id בסדר עולה.`,
+    hint: `בנו שורה אחת לכל סשן שמכילה את כל המספרים שהתנאים תלויים בהם: זמן ראשון ואחרון, וכמה אירועים יש מכל סוג. סשן בלי אירועי tap בכלל צריך להיות מטופל נכון.`,
+    solution: `SELECT session_id, user_id,
+  (strftime('%s', MAX(event_ts)) - strftime('%s', MIN(event_ts))) / 60 AS duration_min,
+  SUM(event_type = 'swipe') AS swipe_count
+FROM d1219_app_log
+GROUP BY session_id, user_id
+HAVING (strftime('%s', MAX(event_ts)) - strftime('%s', MIN(event_ts))) / 60 > 30
+  AND SUM(event_type = 'swipe') >= 5
+  AND SUM(event_type = 'tap') * 5 < SUM(event_type = 'swipe')
+  AND SUM(event_type = 'buy') = 0
+ORDER BY swipe_count DESC, session_id;`,
+    ordered: true,
+  },
+  {
+    id: 'd20261219_a1', level: 'advanced', added: '2026-12-19', source: 'LeetCode', company: '',
+    ref: 'Find Churn Risk Customers', url: 'https://github.com/doocs/leetcode/blob/main/solution/3700-3799/3716.Find%20Churn%20Risk%20Customers/README_EN.md',
+    title: 'לקוחות בסיכון נטישה', tables: ['d1219_sub_events'],
+    prompt: `בטבלה d1219_sub_events יש יומן אירועי מנוי לשירות אחסון: לכל אירוע יש משתמש, תאריך (event_date), סוג (event_type: start, upgrade, downgrade או cancel), שם החבילה לאחר האירוע (plan_name, NULL באירוע cancel) והמחיר החודשי לאחר האירוע (monthly_amount, 0 באירוע cancel). האירוע האחרון של משתמש הוא זה עם התאריך המאוחר ביותר, ובשוויון תאריכים זה עם event_id הגבוה יותר. משתמש הוא בסיכון נטישה רק אם כל התנאים מתקיימים: האירוע האחרון שלו אינו cancel; יש לו לפחות אירוע downgrade אחד; המחיר החודשי הנוכחי (של האירוע האחרון) קטן ממש מ-50% מהמחיר החודשי הגבוה ביותר שהיה לו אי פעם; ומספר הימים בין תאריך האירוע הראשון שלו לתאריך האירוע האחרון הוא לפחות 60. החזירו user_id, current_plan (החבילה הנוכחית), current_amount (המחיר הנוכחי), max_amount (המחיר הגבוה ביותר) ו-tenure_days (מספר הימים). מיינו לפי tenure_days בסדר יורד, ובשוויון לפי user_id בסדר עולה.`,
+    hint: `לכל משתמש צריך לדעת כמה דברים בבת אחת: מה קרה באירוע האחרון, מה היה המחיר הגבוה ביותר, האם הייתה ירידה בחבילה, ומתי התחיל. שימו לב שמשתמש שביטל ואחר כך חזר אינו בהכרח נוטש.`,
+    solution: `WITH r AS (
+  SELECT user_id, plan_name, monthly_amount, event_type,
+    ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY event_date DESC, event_id DESC) AS rn,
+    MAX(monthly_amount) OVER (PARTITION BY user_id) AS max_amount,
+    SUM(event_type = 'downgrade') OVER (PARTITION BY user_id) AS downs,
+    CAST(julianday(MAX(event_date) OVER (PARTITION BY user_id)) - julianday(MIN(event_date) OVER (PARTITION BY user_id)) AS INTEGER) AS tenure_days
+  FROM d1219_sub_events
+)
+SELECT user_id, plan_name AS current_plan, monthly_amount AS current_amount, max_amount, tenure_days
+FROM r
+WHERE rn = 1 AND event_type <> 'cancel' AND downs >= 1 AND monthly_amount * 2 < max_amount AND tenure_days >= 60
+ORDER BY tenure_days DESC, user_id;`,
+    ordered: true,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);
