@@ -8241,6 +8241,35 @@ WHERE rn = 1 AND event_type <> 'cancel' AND downs >= 1 AND monthly_amount * 2 < 
 ORDER BY tenure_days DESC, user_id;`,
     ordered: true,
   },
+
+  // ===== 2026-12-20 =====
+  {
+    id: 'd20261220_b1', level: 'basic', added: '2026-12-20', source: 'PracHub', company: '',
+    ref: 'Compute A/B test conversion rates with absolute and relative lift in SQL', url: 'https://prachub.com/interview-questions/compute-a-b-test-conversion-rates-with-absolute-and-relative-lift-in-sql',
+    title: 'שיעור המרה בכל קבוצה בניסוי', tables: ['d1220_ab_users'],
+    prompt: `בטבלה d1220_ab_users כל שורה היא משתמש שהוקצה לקבוצה בניסוי (עמודה variant). העמודה converted היא 1 אם המשתמש המיר, 0 אם לא, ו-NULL אם הנתון חסר. משתמש עם NULL נחשב כמי שלא המיר, ונספר במכנה. לכל קבוצה החזירו את מספר המשתמשים, מספר ההמרות ושיעור ההמרה באחוזים מעוגל לשתי ספרות אחרי הנקודה. העמודות: variant, users, conversions, conversion_rate_pct.`,
+    hint: `חשבו לכל קבוצה כמה משתמשים יש בה וכמה מהם המירו בפועל, ושימו לב איך מטפלים בערך החסר. זכרו שחלוקה של שני מספרים שלמים עלולה לאבד את החלק העשרוני.`,
+    solution: `SELECT variant, COUNT(*) AS users, SUM(CASE WHEN converted = 1 THEN 1 ELSE 0 END) AS conversions, ROUND(100.0 * SUM(CASE WHEN converted = 1 THEN 1 ELSE 0 END) / COUNT(*), 2) AS conversion_rate_pct FROM d1220_ab_users GROUP BY variant;`,
+    ordered: false,
+  },
+  {
+    id: 'd20261220_i1', level: 'intermediate', added: '2026-12-20', source: 'Metabase', company: '',
+    ref: 'Metric: Refund rate (E-commerce)', url: 'https://www.metabase.com/metrics/refund-rate',
+    title: 'שיעור החזרים לפי חודש ההזמנה', tables: ['d1220_orders', 'd1220_refunds'],
+    prompt: `בטבלה d1220_orders יש הזמנות, ובטבלה d1220_refunds יש החזרים כספיים. להזמנה אחת יכולים להיות כמה החזרים חלקיים, והחזר יכול להתבצע בחודש מאוחר יותר מחודש ההזמנה, וכל החזר שייך לחודש שבו בוצעה ההזמנה שלו ולא לחודש ההחזר. לכל חודש הזמנה (בפורמט YYYY-MM) החזירו את סך סכומי ההזמנות, סך סכומי ההחזרים (0 אם אין), הסכום נטו (הזמנות פחות החזרים) ושיעור ההחזרים באחוזים מסך ההזמנות, מעוגל לשתי ספרות אחרי הנקודה. העמודות: order_month, gross_amount, refunded_amount, net_amount, refund_rate_pct. מיינו לפי order_month עולה.`,
+    hint: `שימו לב שלהזמנה אחת יש כמה החזרים: צריך לוודא שסכום ההזמנה לא נספר יותר מפעם אחת. חשבו קודם כמה הוחזר לכל הזמנה, ורק אחר כך חברו חודש לחודש.`,
+    solution: `WITH r AS (SELECT order_id, SUM(refund_amount) AS refunded FROM d1220_refunds GROUP BY order_id) SELECT strftime('%Y-%m', o.order_date) AS order_month, SUM(o.amount) AS gross_amount, COALESCE(SUM(r.refunded), 0) AS refunded_amount, SUM(o.amount) - COALESCE(SUM(r.refunded), 0) AS net_amount, ROUND(100.0 * COALESCE(SUM(r.refunded), 0) / SUM(o.amount), 2) AS refund_rate_pct FROM d1220_orders o LEFT JOIN r ON r.order_id = o.order_id GROUP BY order_month ORDER BY order_month;`,
+    ordered: true,
+  },
+  {
+    id: 'd20261220_a1', level: 'advanced', added: '2026-12-20', source: 'PracHub', company: '',
+    ref: 'Pareto Cumulative Revenue Share by Product', url: 'https://prachub.com/interview-questions/pareto-cumulative-revenue-share-by-product',
+    title: 'המוצרים שמייצרים 80% מההכנסות', tables: ['d1220_item_sales'],
+    prompt: `בטבלה d1220_item_sales כל שורה היא מכירה של מוצר, וההכנסה ממנה היא qty כפול unit_price. סדרו את המוצרים לפי סך ההכנסה מהגבוה לנמוך (בשוויון לפי product_id עולה). החזירו את המוצרים הראשונים בסדר הזה שההכנסה המצטברת שלהם מגיעה ל-80% מסך ההכנסות או יותר, כלומר כל מוצר שההכנסה המצטברת של המוצרים שלפניו עדיין קטנה מ-80% מהסך, כולל המוצר שבו נחצה הסף. העמודות: product_id, revenue (סך ההכנסה של המוצר), cum_share_pct (אחוז ההכנסה המצטבר עד המוצר הזה כולל, מעוגל לשתי ספרות אחרי הנקודה). מיינו לפי revenue יורד ואז product_id עולה.`,
+    hint: `חשבו הכנסה לכל מוצר, סדרו אותם ובנו עמודה של הכנסה מצטברת. כדי לדעת אם המוצר נדרש, בדקו מה היה המצב המצטבר רגע לפני שהגעתם אליו, ולא רק אחריו.`,
+    solution: `WITH p AS (SELECT product_id, SUM(qty * unit_price) AS revenue FROM d1220_item_sales GROUP BY product_id), c AS (SELECT product_id, revenue, SUM(revenue) OVER (ORDER BY revenue DESC, product_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cum_rev, SUM(revenue) OVER () AS total FROM p) SELECT product_id, revenue, ROUND(100.0 * cum_rev / total, 2) AS cum_share_pct FROM c WHERE (cum_rev - revenue) * 1.0 / total < 0.8 ORDER BY revenue DESC, product_id;`,
+    ordered: true,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);
