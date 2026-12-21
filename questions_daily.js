@@ -8270,6 +8270,35 @@ ORDER BY tenure_days DESC, user_id;`,
     solution: `WITH p AS (SELECT product_id, SUM(qty * unit_price) AS revenue FROM d1220_item_sales GROUP BY product_id), c AS (SELECT product_id, revenue, SUM(revenue) OVER (ORDER BY revenue DESC, product_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cum_rev, SUM(revenue) OVER () AS total FROM p) SELECT product_id, revenue, ROUND(100.0 * cum_rev / total, 2) AS cum_share_pct FROM c WHERE (cum_rev - revenue) * 1.0 / total < 0.8 ORDER BY revenue DESC, product_id;`,
     ordered: true,
   },
+
+  // ===== 2026-12-21 =====
+  {
+    id: 'd20261221_b1', level: 'basic', added: '2026-12-21', source: 'LeetCode', company: '',
+    ref: 'Shortest Distance in a Line', url: 'https://doocs.github.io/leetcode/en/lc/613/',
+    title: 'הפער הקטן ביותר בין שתי קריאות עומק', tables: ['d1221_probe_depths'],
+    prompt: `בטבלה d1221_probe_depths כל שורה היא קריאת עומק של בדיקה אחת במטרים (depth_m), ולעיתים הקריאה חסרה (NULL). החזירו את הפער המוחלט הקטן ביותר בין שתי בדיקות שונות שיש להן קריאה, כלומר הערך המוחלט של ההפרש בין שני עומקים. התעלמו מקריאות חסרות. עמודה אחת בשם min_gap.`,
+    hint: `חשבו מה ההפרש בין כל שני עומקים שונים, ומצאו את הקטן ביותר. אפשר גם לחשוב איזה זוג עומקים צריך להיות הכי קרוב זה לזה כשהם מסודרים לפי הגודל.`,
+    solution: `SELECT MIN(a.depth_m - b.depth_m) AS min_gap FROM d1221_probe_depths a JOIN d1221_probe_depths b ON a.depth_m > b.depth_m;`,
+    ordered: false,
+  },
+  {
+    id: 'd20261221_i1', level: 'intermediate', added: '2026-12-21', source: 'LeetCode', company: '',
+    ref: 'Calculate Salaries', url: 'https://jaywin.gitbook.io/leetcode/solutions/1468-calculate-salaries',
+    title: 'שכר נטו לפי שיעור מס של החברה', tables: ['d1221_staff_pay'],
+    prompt: `בטבלה d1221_staff_pay יש עובדים עם החברה והשכר ברוטו שלהם. שיעור המס של כל עובד נקבע לפי השכר הגבוה ביותר בחברה שלו, ולא לפי שכרו האישי: אם השכר הגבוה ביותר בחברה קטן מ-1000 אין מס. אם הוא בין 1000 ל-10000 כולל, המס הוא 24%. אם הוא גדול מ-10000, המס הוא 49%. החזירו לכל עובד את השכר נטו אחרי מס, מעוגל למספר שלם. העמודות: emp_id, company_id, emp_name, net_salary.`,
+    hint: `קודם צריך לדעת מה השכר המקסימלי בכל חברה, ורק אחר כך לקבוע מהו שיעור המס שחל על כל עובד בה. שימו לב לערכי הגבול המדויקים.`,
+    solution: `SELECT p.emp_id, p.company_id, p.emp_name, ROUND(p.salary * (1 - CASE WHEN m.mx < 1000 THEN 0.0 WHEN m.mx <= 10000 THEN 0.24 ELSE 0.49 END)) AS net_salary FROM d1221_staff_pay p JOIN (SELECT company_id, MAX(salary) AS mx FROM d1221_staff_pay GROUP BY company_id) m ON m.company_id = p.company_id;`,
+    ordered: false,
+  },
+  {
+    id: 'd20261221_a1', level: 'advanced', added: '2026-12-21', source: 'LeetCode', company: '',
+    ref: 'Leetcodify Similar Friends', url: 'https://jaywin.gitbook.io/leetcode/solutions/1919-leetcodify-similar-friends',
+    title: 'חברים שמאזינים לאותם פרקים באותו יום', tables: ['d1221_plays', 'd1221_friendships'],
+    prompt: `בטבלה d1221_plays כל שורה היא השמעה של פרק פודקאסט (episode_id) על ידי משתמש בתאריך מסוים. בטבלה d1221_friendships יש זוגות חברים, כאשר תמיד user1_id קטן מ-user2_id. מצאו זוגות חברים ששמעו לפחות שלושה פרקים שונים משותפים ביום קלנדרי אחד (שלושת הפרקים צריכים להיות באותו יום). השמעה חוזרת של אותו פרק באותו יום נספרת כפרק אחד. כל זוג מופיע פעם אחת בלבד גם אם עמד בתנאי בכמה ימים. העמודות: user1_id, user2_id.`,
+    hint: `בדקו לכל זוג חברים ולכל יום כמה פרקים שונים שמעו שניהם יחד. שימו לב שההשמעות החוזרות והפיצול של הפרקים בין ימים שונים לא יסיטו את הספירה.`,
+    solution: `SELECT DISTINCT f.user1_id, f.user2_id FROM d1221_friendships f JOIN (SELECT DISTINCT user_id, episode_id, play_date FROM d1221_plays) a ON a.user_id = f.user1_id JOIN (SELECT DISTINCT user_id, episode_id, play_date FROM d1221_plays) b ON b.user_id = f.user2_id AND b.episode_id = a.episode_id AND b.play_date = a.play_date GROUP BY f.user1_id, f.user2_id, a.play_date HAVING COUNT(*) >= 3;`,
+    ordered: false,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);
