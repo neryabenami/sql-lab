@@ -8299,6 +8299,34 @@ ORDER BY tenure_days DESC, user_id;`,
     solution: `SELECT DISTINCT f.user1_id, f.user2_id FROM d1221_friendships f JOIN (SELECT DISTINCT user_id, episode_id, play_date FROM d1221_plays) a ON a.user_id = f.user1_id JOIN (SELECT DISTINCT user_id, episode_id, play_date FROM d1221_plays) b ON b.user_id = f.user2_id AND b.episode_id = a.episode_id AND b.play_date = a.play_date GROUP BY f.user1_id, f.user2_id, a.play_date HAVING COUNT(*) >= 3;`,
     ordered: false,
   },
+  // ===== 2026-12-22 =====
+  {
+    id: 'd20261222_b1', level: 'basic', added: '2026-12-22', source: 'DataDriven', company: '',
+    ref: 'Spending Tiers', url: 'https://datadriven.io/problems/spending_tiers',
+    title: 'כמה לקוחות בכל רמת הוצאה', tables: ['d1222_purchases'],
+    prompt: `בטבלה d1222_purchases כל שורה היא רכישה של לקוח (customer_id) בסכום amount (ייתכן סכום חסר, ואז הרכישה לא תורמת לסכום). חשבו לכל לקוח את סך ההוצאה שלו ושייכו אותו לרמה: 'high' אם סך ההוצאה לפחות 500, 'medium' אם לפחות 200 וקטן מ-500, אחרת 'low'. החזירו לכל רמה את מספר הלקוחות שבה. עמודות: tier, customers_count.`,
+    hint: `קודם צריך לדעת מה סך ההוצאה של כל לקוח, ורק אחר כך לשייך כל לקוח לרמה. אחרי השיוך נשאר לספור כמה לקוחות יש בכל רמה.`,
+    solution: `SELECT tier, COUNT(*) AS customers_count FROM (SELECT customer_id, CASE WHEN SUM(amount) >= 500 THEN 'high' WHEN SUM(amount) >= 200 THEN 'medium' ELSE 'low' END AS tier FROM d1222_purchases GROUP BY customer_id) GROUP BY tier;`,
+    ordered: false,
+  },
+  {
+    id: 'd20261222_i1', level: 'intermediate', added: '2026-12-22', source: 'PracHub', company: 'Capital One',
+    ref: 'Aggregate Exam Scores with NULL Handling', url: 'https://prachub.com/coding-questions/aggregate-exam-scores-with-null-handling',
+    title: 'סיכום ציונים לתלמיד עם מבחנים שנפטרו', tables: ['d1222_students', 'd1222_exams', 'd1222_exam_scores'],
+    prompt: `בטבלה d1222_exam_scores יש שורה לכל תלמיד שנרשם למבחן; ציון חסר (NULL) פירושו שהתלמיד קיבל פטור ולא נבחן. התעניינו רק במבחנים שתאריכם (exam_date בטבלה d1222_exams) בין 2026-01-01 ל-2026-06-30 כולל. החזירו שורה לכל תלמיד בטבלה d1222_students, כולל תלמידים בלי אף מבחן בטווח: scored_exams = מספר המבחנים בטווח שבהם יש ציון, exempt_exams = מספר המבחנים בטווח שבהם הוא קיבל פטור, avg_score = ממוצע הציונים שלו במבחנים בטווח מעוגל ל-2 ספרות אחרי הנקודה (NULL אם אין ציונים). עמודות: student_name, scored_exams, exempt_exams, avg_score.`,
+    hint: `חשבו על כל תלמיד כנקודת מוצא, ועל המבחנים שבטווח כמידע שמצטרף אליו, כך שמי שאין לו מבחנים לא ייעלם. שימו לב להבדל בין מבחן שאין בו ציון לבין מבחן שלא נרשם אליו בכלל.`,
+    solution: `SELECT s.student_name, COUNT(sc.score) AS scored_exams, COUNT(sc.exam_id) - COUNT(sc.score) AS exempt_exams, ROUND(AVG(sc.score), 2) AS avg_score FROM d1222_students s LEFT JOIN (SELECT es.student_id, es.exam_id, es.score FROM d1222_exam_scores es JOIN d1222_exams e ON e.exam_id = es.exam_id WHERE e.exam_date BETWEEN '2026-01-01' AND '2026-06-30') sc ON sc.student_id = s.student_id GROUP BY s.student_id, s.student_name;`,
+    ordered: false,
+  },
+  {
+    id: 'd20261222_a1', level: 'advanced', added: '2026-12-22', source: 'PracHub', company: 'Amazon',
+    ref: 'Compute First Order Proportions by Day and Category', url: 'https://prachub.com/coding-questions/compute-first-order-proportions-by-day-and-category',
+    title: 'שיעור הזמנות ראשונות בקטגוריה לפי יום', tables: ['d1222_cat_orders'],
+    prompt: `בטבלה d1222_cat_orders כל שורה היא הזמנה של לקוח בקטגוריה מסוימת בתאריך מסוים. הזמנה נחשבת "ראשונה בקטגוריה" אם היא ההזמנה המוקדמת ביותר של אותו לקוח באותה קטגוריה (בהזמנות באותו יום, ההזמנה עם order_id הנמוך יותר היא הראשונה). לכל זוג של יום וקטגוריה שיש בו הזמנות, החזירו את אחוז ההזמנות באותו יום ובאותה קטגוריה שהן ראשונות בקטגוריה, מעוגל ל-2 ספרות אחרי הנקודה. עמודות: order_date, category, first_order_pct.`,
+    hint: `לכל הזמנה צריך קודם לדעת אם זו הפעם הראשונה של הלקוח בקטגוריה הזאת, כשההכרעה נעשית לפי כל ההיסטוריה ולא רק לפי אותו יום. אחר כך מחשבים את היחס בתוך כל יום וקטגוריה.`,
+    solution: `SELECT order_date, category, ROUND(100.0 * SUM(is_first) / COUNT(*), 2) AS first_order_pct FROM (SELECT order_id, order_date, category, CASE WHEN ROW_NUMBER() OVER (PARTITION BY customer_id, category ORDER BY order_date, order_id) = 1 THEN 1 ELSE 0 END AS is_first FROM d1222_cat_orders) GROUP BY order_date, category;`,
+    ordered: false,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);

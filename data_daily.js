@@ -2272,4 +2272,15 @@ CREATE TABLE d1221_plays (play_id INTEGER PRIMARY KEY, user_id INTEGER, episode_
 INSERT INTO d1221_plays VALUES (1,1,10,'2026-12-01'),(2,1,11,'2026-12-01'),(3,1,12,'2026-12-01'),(4,1,12,'2026-12-01'),(5,2,10,'2026-12-01'),(6,2,11,'2026-12-01'),(7,2,12,'2026-12-01'),(8,3,10,'2026-12-01'),(9,3,11,'2026-12-01'),(10,3,10,'2026-12-01'),(11,3,13,'2026-12-02'),(12,4,10,'2026-12-01'),(13,4,11,'2026-12-01'),(14,4,12,'2026-12-01'),(15,4,13,'2026-12-02'),(16,5,13,'2026-12-02'),(17,5,14,'2026-12-02'),(18,5,15,'2026-12-02'),(19,6,13,'2026-12-02'),(20,6,14,'2026-12-02'),(21,6,15,'2026-12-02'),(22,6,10,'2026-12-03'),(23,7,10,'2026-12-03'),(24,7,11,'2026-12-03'),(25,7,12,'2026-12-04'),(26,8,10,'2026-12-03'),(27,8,11,'2026-12-03'),(28,8,12,'2026-12-04'),(29,2,14,'2026-12-02'),(30,2,15,'2026-12-02'),(31,2,13,'2026-12-02');
 CREATE TABLE d1221_friendships (user1_id INTEGER, user2_id INTEGER);
 INSERT INTO d1221_friendships VALUES (1,2),(1,3),(2,4),(3,4),(5,6),(2,5),(6,7),(7,8);
+-- 2026-12-22
+CREATE TABLE d1222_purchases (purchase_id INTEGER PRIMARY KEY, customer_id INTEGER, amount INTEGER);
+INSERT INTO d1222_purchases VALUES (1,1,300),(2,1,200),(3,2,120),(4,2,80),(5,3,90),(6,3,NULL),(7,4,450),(8,4,150),(9,4,20),(10,5,199),(11,6,100),(12,6,160),(13,7,40),(14,7,35),(15,8,700),(16,9,210),(17,9,NULL),(18,10,10),(19,11,55);
+CREATE TABLE d1222_students (student_id INTEGER PRIMARY KEY, student_name TEXT);
+INSERT INTO d1222_students VALUES (1,'Noa'),(2,'Omer'),(3,'Lia'),(4,'Itay'),(5,'Dana'),(6,'Gal');
+CREATE TABLE d1222_exams (exam_id INTEGER PRIMARY KEY, exam_date TEXT, subject TEXT);
+INSERT INTO d1222_exams VALUES (1,'2026-01-15','Math'),(2,'2026-03-10','Physics'),(3,'2026-06-30','Biology'),(4,'2025-12-20','Math'),(5,'2026-07-01','Physics');
+CREATE TABLE d1222_exam_scores (student_id INTEGER, exam_id INTEGER, score INTEGER);
+INSERT INTO d1222_exam_scores VALUES (1,1,80),(1,2,91),(1,3,NULL),(1,4,50),(2,1,70),(2,2,NULL),(2,3,NULL),(4,4,60),(4,5,90),(5,1,100),(5,2,60),(5,3,95),(6,2,NULL);
+CREATE TABLE d1222_cat_orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER, category TEXT, order_date TEXT);
+INSERT INTO d1222_cat_orders VALUES (1,1,'toys','2026-12-01'),(2,2,'toys','2026-12-01'),(3,1,'books','2026-12-01'),(4,3,'books','2026-12-01'),(5,1,'toys','2026-12-02'),(6,2,'books','2026-12-02'),(7,3,'books','2026-12-02'),(8,4,'toys','2026-12-02'),(9,2,'toys','2026-12-02'),(10,4,'toys','2026-12-02'),(11,1,'books','2026-12-03'),(12,5,'games','2026-12-03'),(13,5,'games','2026-12-03'),(14,3,'games','2026-12-03'),(15,2,'games','2026-12-03'),(16,4,'books','2026-12-03');
 `;
