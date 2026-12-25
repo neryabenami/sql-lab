@@ -2299,4 +2299,24 @@ CREATE TABLE d1224_inventory (store_id INTEGER, product TEXT, quantity INTEGER, 
 INSERT INTO d1224_inventory VALUES (1,'Laptop',5,1200.0),(1,'Mouse',40,25.0),(1,'Monitor',12,300.0),(1,'Cable',100,5.0),(2,'Laptop',20,1100.0),(2,'Mouse',10,20.0),(2,'Monitor',15,280.0),(3,'Laptop',3,1300.0),(3,'Mouse',9,22.0),(4,'Laptop',8,1250.0),(4,'Monitor',8,310.0),(4,'Mouse',8,24.0),(5,'Laptop',2,1500.0),(5,'Mouse',30,30.0),(5,'Monitor',11,350.0),(5,'Headset',6,90.0),(6,'Laptop',7,999.0),(6,'Mouse',50,10.0),(6,'Monitor',9,200.0);
 CREATE TABLE d1224_covid_tests (test_id INTEGER PRIMARY KEY, patient_name TEXT, test_date TEXT, result TEXT);
 INSERT INTO d1224_covid_tests VALUES (1,'Adam','2026-01-01','Positive'),(2,'Adam','2026-01-05','Inconclusive'),(3,'Adam','2026-01-09','Negative'),(4,'Adam','2026-02-01','Negative'),(5,'Bella','2026-01-03','Positive'),(6,'Bella','2026-01-06','Positive'),(7,'Bella','2026-01-20','Negative'),(8,'Bella','2026-01-25','Positive'),(9,'Bella','2026-02-02','Negative'),(10,'Carl','2026-01-10','Negative'),(11,'Carl','2026-01-14','Positive'),(12,'Carl','2026-01-18','Positive'),(13,'Dina','2026-01-02','Positive'),(14,'Dina','2026-01-04','Inconclusive'),(15,'Elad','2026-01-05','Negative'),(16,'Elad','2026-01-12','Negative'),(17,'Fay','2026-01-07','Positive'),(18,'Fay','2026-01-14','Negative'),(19,'Gil','2026-01-08','Positive'),(20,'Gil','2026-01-08','Inconclusive'),(21,'Gil','2026-01-15','Negative'),(22,'Hana','2026-01-11','Positive'),(23,'Hana','2026-01-12','Negative'),(24,'Hana','2026-01-13','Negative');
+-- 2026-12-25
+CREATE TABLE d1225_txns (txn_id INTEGER PRIMARY KEY, account_id INTEGER, txn_date TEXT, amount REAL, status TEXT);
+INSERT INTO d1225_txns VALUES
+(1,101,'2026-03-01',120.0,'completed'),(2,101,'2026-03-01',80.5,'completed'),(3,101,'2026-03-01',40.0,'failed'),
+(4,101,'2026-03-02',300.0,'completed'),(5,102,'2026-03-01',50.0,'completed'),(6,102,'2026-03-01',NULL,'completed'),
+(7,102,'2026-03-03',75.0,'failed'),(8,102,'2026-03-03',90.0,'failed'),(9,103,'2026-03-02',10.0,'completed'),
+(10,103,'2026-03-02',20.0,'completed'),(11,103,'2026-03-02',30.0,'completed'),(12,103,'2026-03-04',500.0,'completed'),
+(13,104,'2026-03-04',60.0,'completed'),(14,104,'2026-03-05',60.0,'completed'),(15,105,'2026-03-05',15.25,'completed'),
+(16,105,'2026-03-05',24.75,'completed');
+CREATE TABLE d1225_huts (id INTEGER PRIMARY KEY, name TEXT, altitude INTEGER);
+INSERT INTO d1225_huts VALUES (1,'Aspen',2400),(2,'Birch',2100),(3,'Cedar',1800),(4,'Dune',2100),(5,'Elm',1500),(6,'Fir',2600),(7,'Glen',1200);
+CREATE TABLE d1225_trails (hut1 INTEGER, hut2 INTEGER);
+INSERT INTO d1225_trails VALUES (1,2),(3,2),(1,4),(4,3),(5,3),(4,5),(6,1),(7,5),(2,4);
+CREATE TABLE d1225_vac_balance (emp_id INTEGER PRIMARY KEY, balance INTEGER);
+INSERT INTO d1225_vac_balance VALUES (1,10),(2,8),(3,5);
+CREATE TABLE d1225_vac_requests (id INTEGER PRIMARY KEY, emp_id INTEGER, from_dt TEXT, to_dt TEXT);
+INSERT INTO d1225_vac_requests VALUES
+(1,1,'2024-02-05','2024-02-09'),(2,1,'2024-03-04','2024-03-15'),(3,1,'2024-04-08','2024-04-12'),
+(4,1,'2024-05-04','2024-05-05'),(5,2,'2024-01-29','2024-02-06'),(6,2,'2024-03-01','2024-03-01'),
+(7,2,'2024-06-03','2024-06-07'),(8,3,'2024-07-01','2024-07-05'),(9,3,'2024-08-02','2024-08-05'),(10,3,'2024-09-09','2024-09-09');
 `;
