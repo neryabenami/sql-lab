@@ -8432,6 +8432,50 @@ ORDER BY tenure_days DESC, user_id;`,
     solution: `WITH RECURSIVE days(id, d, to_dt) AS (SELECT id, from_dt, to_dt FROM d1225_vac_requests UNION ALL SELECT id, date(d, '+1 day'), to_dt FROM days WHERE d < to_dt), vd AS (SELECT id, SUM(CASE WHEN strftime('%w', d) NOT IN ('0','6') THEN 1 ELSE 0 END) AS vacation_days FROM days GROUP BY id), r AS (SELECT q.id, q.emp_id, vd.vacation_days, ROW_NUMBER() OVER (PARTITION BY q.emp_id ORDER BY q.id) AS rn FROM d1225_vac_requests q JOIN vd ON vd.id = q.id), walk(id, emp_id, rn, vacation_days, status, balance_after) AS (SELECT r.id, r.emp_id, r.rn, r.vacation_days, CASE WHEN r.vacation_days <= b.balance THEN 'Approved' ELSE 'Rejected' END, CASE WHEN r.vacation_days <= b.balance THEN b.balance - r.vacation_days ELSE b.balance END FROM r JOIN d1225_vac_balance b ON b.emp_id = r.emp_id WHERE r.rn = 1 UNION ALL SELECT r.id, r.emp_id, r.rn, r.vacation_days, CASE WHEN r.vacation_days <= w.balance_after THEN 'Approved' ELSE 'Rejected' END, CASE WHEN r.vacation_days <= w.balance_after THEN w.balance_after - r.vacation_days ELSE w.balance_after END FROM walk w JOIN r ON r.emp_id = w.emp_id AND r.rn = w.rn + 1) SELECT id, emp_id, vacation_days, status, balance_after FROM walk ORDER BY id;`,
     ordered: true,
   },
+
+  // ===== 2026-12-26 =====
+  {
+    id: 'd20261226_b1', level: 'basic', added: '2026-12-26', source: 'LeetCode', company: '',
+    ref: 'Low-Quality Problems', url: 'https://leetcode.doocs.org/en/lc/2026/',
+    title: 'אפליקציות עם דירוג חיובי נמוך', tables: ['d1226_apps'],
+    prompt: `בטבלה d1226_apps יש לכל אפליקציה מספר דירוגי "אהבתי" (thumbs_up) ו"לא אהבתי" (thumbs_down). אחוז הדירוג החיובי הוא thumbs_up חלקי סך כל הדירוגים, כפול 100. אפליקציה נחשבת בעלת דירוג נמוך אם אחוז הדירוג החיובי שלה קטן ממש מ-60. אפליקציה שלא קיבלה אף דירוג אינה נחשבת. החזירו: app_id, name ו-positive_pct (האחוז מעוגל לשתי ספרות אחרי הנקודה). מיינו לפי app_id עולה.`,
+    hint: `חשבו קודם את סך הדירוגים של כל אפליקציה, ושימו לב שהחילוק צריך להישאר עשרוני ולא להתעגל למספר שלם. חשבו גם מה קורה כשאין דירוגים בכלל.`,
+    solution: `SELECT app_id, name, ROUND(thumbs_up * 100.0 / (thumbs_up + thumbs_down), 2) AS positive_pct
+FROM d1226_apps
+WHERE thumbs_up + thumbs_down > 0 AND thumbs_up * 100.0 / (thumbs_up + thumbs_down) < 60
+ORDER BY app_id;`,
+    ordered: true,
+  },
+  {
+    id: 'd20261226_i1', level: 'intermediate', added: '2026-12-26', source: 'LeetCode', company: '',
+    ref: 'The Winner University', url: 'https://leetcode.doocs.org/en/lc/2072/',
+    title: 'איזה סניף מצטיין יותר', tables: ['d1226_north_scores', 'd1226_south_scores'],
+    prompt: `בשתי הטבלאות d1226_north_scores ו-d1226_south_scores יש ציוני מבחן של תלמידי שני סניפים של בית ספר. תלמיד מצטיין הוא תלמיד עם ציון 90 ומעלה (ציון חסר, NULL, אינו נחשב). החזירו שורה אחת עם שלוש עמודות: north_count (מספר המצטיינים בסניף הצפוני), south_count (מספר המצטיינים בסניף הדרומי) ו-winner, שהוא 'North' אם לצפון יש יותר מצטיינים, 'South' אם לדרום יש יותר, ו-'No Winner' אם המספרים שווים.`,
+    hint: `ספרו בנפרד את המצטיינים בכל טבלה, ואז הציבו את שתי התוצאות זו לצד זו בשורה אחת כדי שאפשר יהיה להשוות ביניהן.`,
+    solution: `SELECT n.c AS north_count, s.c AS south_count,
+  CASE WHEN n.c > s.c THEN 'North' WHEN s.c > n.c THEN 'South' ELSE 'No Winner' END AS winner
+FROM (SELECT COUNT(*) AS c FROM d1226_north_scores WHERE score >= 90) n,
+     (SELECT COUNT(*) AS c FROM d1226_south_scores WHERE score >= 90) s;`,
+    ordered: false,
+  },
+  {
+    id: 'd20261226_a1', level: 'advanced', added: '2026-12-26', source: 'LeetCode', company: 'Amazon',
+    ref: 'Consecutive Transactions with Increasing Amounts', url: 'https://leetcode.doocs.org/en/lc/2701/',
+    title: 'רצפי עסקאות יומיות עולות', tables: ['d1226_pay'],
+    prompt: `בטבלה d1226_pay יש עסקאות של לקוחות, לכל היותר עסקה אחת ללקוח בכל יום. מצאו רצפים מקסימליים של ימים עוקבים (בלי יום חסר ביניהם) שבהם הסכום amount של הלקוח גדל ממש מיום ליום, ושאורכם לפחות 3 ימים. לכל רצף כזה החזירו: customer_id, start_date (היום הראשון ברצף) ו-end_date (היום האחרון ברצף). אם ללקוח יש כמה רצפים כאלה, כל אחד מהם בשורה נפרדת. מיינו לפי customer_id, ואז start_date עולה.`,
+    hint: `בדקו לכל עסקה אם היא ממשיכה את העסקה הקודמת של אותו לקוח, גם בתאריך וגם בסכום. מכאן אפשר לסמן איפה מתחיל כל רצף חדש ולקבץ לפי הרצף.`,
+    solution: `WITH t AS (
+  SELECT customer_id, txn_date, amount,
+    CASE WHEN JULIANDAY(txn_date) - JULIANDAY(LAG(txn_date) OVER w) = 1 AND amount > LAG(amount) OVER w THEN 0 ELSE 1 END AS is_start
+  FROM d1226_pay WINDOW w AS (PARTITION BY customer_id ORDER BY txn_date)
+), g AS (
+  SELECT *, SUM(is_start) OVER (PARTITION BY customer_id ORDER BY txn_date) AS grp FROM t
+)
+SELECT customer_id, MIN(txn_date) AS start_date, MAX(txn_date) AS end_date
+FROM g GROUP BY customer_id, grp HAVING COUNT(*) >= 3
+ORDER BY customer_id, start_date;`,
+    ordered: true,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);
