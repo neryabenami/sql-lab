@@ -2334,4 +2334,23 @@ INSERT INTO d1226_pay VALUES
 (14,104,'2026-05-10',10),(15,104,'2026-05-11',20),(16,104,'2026-05-12',30),(17,104,'2026-05-13',40),(18,104,'2026-05-14',5),(19,104,'2026-05-15',6),(20,104,'2026-05-16',7),
 (21,105,'2026-05-03',50),(22,105,'2026-05-02',40),(23,105,'2026-05-01',30),
 (24,106,'2026-05-31',10),(25,106,'2026-06-01',20),(26,106,'2026-06-02',35);
+-- 2026-12-27
+CREATE TABLE d1227_ad_daily (ad_id INTEGER PRIMARY KEY, campaign TEXT, day TEXT, spend REAL, revenue REAL);
+INSERT INTO d1227_ad_daily VALUES
+(1,'spring','2026-03-01',100,250),(2,'spring','2026-03-02',300,450),(3,'spring','2026-03-03',50,NULL),
+(4,'summer','2026-06-01',200,300),(5,'summer','2026-06-02',200,500),(6,'summer','2026-06-03',100,100),
+(7,'brand','2026-04-01',80,80),(8,'brand','2026-04-02',20,60),
+(9,'organic_test','2026-04-01',0,40),(10,'organic_test','2026-04-02',0,10),
+(11,'winter','2026-01-05',400,200),(12,'winter','2026-01-06',100,50);
+CREATE TABLE d1227_creators (profile_id INTEGER PRIMARY KEY, name TEXT, followers INTEGER);
+INSERT INTO d1227_creators VALUES (1,'Maya',9000),(2,'Dan',500),(3,'Noa',12000),(4,'Lior',3000),(5,'Avi',7000),(6,'Tal',800),(7,'Gal',4000),(8,'Ron',1000),(9,'Shir',6000);
+CREATE TABLE d1227_employer_pages (employer_id INTEGER PRIMARY KEY, name TEXT, followers INTEGER);
+INSERT INTO d1227_employer_pages VALUES (10,'Acme',5000),(11,'Globex',20000),(12,'Initech',1000);
+CREATE TABLE d1227_employment (profile_id INTEGER, employer_id INTEGER);
+INSERT INTO d1227_employment VALUES (1,10),(2,12),(3,10),(3,11),(4,12),(5,10),(5,12),(7,10),(8,12),(9,10),(9,12);
+CREATE TABLE d1227_readings (station TEXT, day TEXT, temp INTEGER);
+INSERT INTO d1227_readings VALUES
+('A','2026-07-01',20),('A','2026-07-02',22),('A','2026-07-04',22),('A','2026-07-05',19),('A','2026-07-09',25),('A','2026-07-10',24),('A','2026-07-12',26),
+('B','2026-07-03',30),('B','2026-07-04',28),('B','2026-07-06',29),('B','2026-07-07',30),
+('C','2026-07-01',15),('C','2026-07-02',16),('C','2026-07-03',17),('C','2026-07-04',18);
 `;

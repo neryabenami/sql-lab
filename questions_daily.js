@@ -8476,6 +8476,72 @@ FROM g GROUP BY customer_id, grp HAVING COUNT(*) >= 3
 ORDER BY customer_id, start_date;`,
     ordered: true,
   },
+  {
+    id: 'd20261227_b1',
+    level: 'basic',
+    added: '2026-12-27',
+    source: 'DataLemur',
+    company: 'Amazon',
+    ref: 'Ad Campaign ROAS',
+    url: 'https://github.com/ereh11/datelemur-sql-interview-questions',
+    title: 'החזר על הוצאות פרסום לפי קמפיין',
+    tables: ['d1227_ad_daily'],
+    prompt: `בטבלה d1227_ad_daily יש נתוני הוצאה והכנסה יומיים של מודעות בקמפיינים. ההחזר על הוצאות פרסום (ROAS) של קמפיין הוא סך ההכנסות שלו חלקי סך ההוצאות שלו (ערך revenue חסר נחשב 0). החזירו לכל קמפיין שסך ההוצאות שלו גדול מ-0: campaign ו-roas מעוגל לשתי ספרות אחרי הנקודה. מיינו לפי roas יורד, ובשוויון לפי campaign עולה.`,
+    hint: `ההחזר של קמפיין נקבע לפי הסכומים של כל ימיו ולא לפי היחס של כל יום בנפרד. חשבו קודם את שני הסכומים לכל קמפיין ורק אז את היחס, ושימו לב לקמפיינים שאי אפשר לחלק בהם.`,
+    solution: `SELECT campaign, ROUND(SUM(COALESCE(revenue, 0)) * 1.0 / SUM(spend), 2) AS roas
+FROM d1227_ad_daily
+GROUP BY campaign
+HAVING SUM(spend) > 0
+ORDER BY roas DESC, campaign;`,
+    ordered: true,
+  },
+  {
+    id: 'd20261227_i1',
+    level: 'intermediate',
+    added: '2026-12-27',
+    source: 'DataLemur',
+    company: 'LinkedIn',
+    ref: 'LinkedIn Power Creators (Part 1)',
+    url: 'https://github.com/ereh11/datelemur-sql-interview-questions',
+    title: 'יוצרי תוכן עם יותר עוקבים מכל מעסיקיהם',
+    tables: ['d1227_creators', 'd1227_employer_pages', 'd1227_employment'],
+    prompt: `בטבלה d1227_creators יש פרופילים אישיים ומספר העוקבים שלהם, ב-d1227_employer_pages דפי חברות ומספר העוקבים שלהם, וב-d1227_employment הקשר בין פרופיל לחברות שהוא מקושר אליהן (לפרופיל יכולות להיות כמה חברות). פרופיל נחשב "יוצר מוביל" אם הוא מקושר לחברה אחת לפחות, ומספר העוקבים שלו גדול ממש ממספר העוקבים של כל אחת מהחברות שאליהן הוא מקושר. החזירו את profile_id של היוצרים המובילים, ממוינים עולה.`,
+    hint: `לא מספיק שפרופיל עובר חברה אחת. חשבו מהי החברה הדורשת את הסף הגבוה ביותר לכל פרופיל, או חפשו פרופילים שיש להם חברה שאינה נמוכה ממנו.`,
+    solution: `SELECT c.profile_id
+FROM d1227_creators c
+JOIN d1227_employment m ON m.profile_id = c.profile_id
+JOIN d1227_employer_pages e ON e.employer_id = m.employer_id
+GROUP BY c.profile_id, c.followers
+HAVING c.followers > MAX(e.followers)
+ORDER BY c.profile_id;`,
+    ordered: true,
+  },
+  {
+    id: 'd20261227_a1',
+    level: 'advanced',
+    added: '2026-12-27',
+    source: 'מקורי',
+    company: '',
+    ref: '',
+    url: '',
+    title: 'שיאי חום בתחנות מדידה',
+    tables: ['d1227_readings'],
+    prompt: `בטבלה d1227_readings יש מדידות טמפרטורה של תחנות, לא בהכרח בכל יום. מדידה היא "שיא" אם הטמפרטורה בה גבוהה ממש מכל המדידות הקודמות של אותה תחנה; המדידה הראשונה של כל תחנה היא תמיד שיא. החזירו לכל שיא: station, day, temp ו-days_since_prev_record, מספר הימים בקלנדר מהשיא הקודם של אותה תחנה (NULL בשיא הראשון). מיינו לפי station, ואז day עולה.`,
+    hint: `לכל מדידה צריך לדעת מהו הערך הגבוה ביותר שנמדד לפניה בתחנה. אחרי שמסננים רק את השיאים, נשאר להסתכל על השיא שקדם לכל אחד מהם.`,
+    solution: `WITH r AS (
+  SELECT station, day, temp,
+    MAX(temp) OVER (PARTITION BY station ORDER BY day ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS prev_max
+  FROM d1227_readings
+), rec AS (
+  SELECT station, day, temp,
+    LAG(day) OVER (PARTITION BY station ORDER BY day) AS prev_day
+  FROM r WHERE prev_max IS NULL OR temp > prev_max
+)
+SELECT station, day, temp,
+  CAST(julianday(day) - julianday(prev_day) AS INTEGER) AS days_since_prev_record
+FROM rec ORDER BY station, day;`,
+    ordered: true,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);
