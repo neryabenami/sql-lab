@@ -8542,6 +8542,82 @@ SELECT station, day, temp,
 FROM rec ORDER BY station, day;`,
     ordered: true,
   },
+  {
+    id: 'd20261228_b1',
+    level: 'basic',
+    added: '2026-12-28',
+    source: 'GitHub (NIteshx2/AdvancedSQL_Interview)',
+    company: '',
+    ref: 'Invalid Search',
+    url: 'https://github.com/NIteshx2/AdvancedSQL_Interview/tree/master/Interview/12_Invalid_Search',
+    title: 'אחוז חיפושים ללא תוצאות לפי מדינה',
+    tables: ['d1228_search_stats'],
+    prompt: `בטבלה d1228_search_stats יש לכל מדינה וקטגוריית חיפוש את מספר החיפושים (num_search) ואת אחוז החיפושים בקטגוריה שלא החזירו תוצאות (zero_result_pct, מספר בין 0 ל-100). בשני העמודות יכולים להופיע ערכי NULL, כלומר המידע לא ידוע. החזירו לכל מדינה: country, total_searches, סך החיפושים של כל הקטגוריות שמספר החיפושים שלהן ידוע (0 אם אין כאלה), ו-invalid_pct, האחוז הכולל של חיפושים ללא תוצאות במדינה מתוך החיפושים שבהם גם מספר החיפושים וגם האחוז ידועים, כך שקטגוריה עם יותר חיפושים משפיעה יותר. עגלו ל-2 ספרות אחרי הנקודה. אם אין במדינה אף קטגוריה כזו, invalid_pct יהיה NULL. מיינו לפי country עולה.`,
+    hint: `קטגוריה שאחד מהנתונים שלה חסר לא יכולה להשתתף לא במונה ולא במכנה של האחוז. חשבו לכל קטגוריה כמה חיפושים בפועל לא החזירו תוצאות, וחברו.`,
+    solution: `SELECT country,
+  COALESCE(SUM(num_search), 0) AS total_searches,
+  ROUND(SUM(CASE WHEN num_search IS NOT NULL AND zero_result_pct IS NOT NULL THEN num_search * zero_result_pct END) * 1.0
+    / SUM(CASE WHEN num_search IS NOT NULL AND zero_result_pct IS NOT NULL THEN num_search END), 2) AS invalid_pct
+FROM d1228_search_stats
+GROUP BY country
+ORDER BY country;`,
+    ordered: true,
+  },
+  {
+    id: 'd20261228_i1',
+    level: 'intermediate',
+    added: '2026-12-28',
+    source: 'GitHub (Dorianteffo/sql_interview)',
+    company: '',
+    ref: 'Solving SQL Interview Query for Data Analyst asked by a Product based company (test pass rate per batch)',
+    url: 'https://github.com/Dorianteffo/sql_interview',
+    title: 'אחוז העוברים בכל מבחן',
+    tables: ['d1228_batches', 'd1228_tests', 'd1228_scores'],
+    prompt: `בטבלה d1228_tests יש מבחנים של קבוצות לימוד (d1228_batches) עם ציון מקסימלי total_marks, ובטבלה d1228_scores הציונים של התלמידים; marks_obtained שהוא NULL פירושו שהתלמיד נעדר ולא נבחן. תלמיד עובר מבחן אם קיבל לפחות 40% מהציון המקסימלי של המבחן. החזירו לכל מבחן (גם כזה שאיש לא נבחן בו): title, batch_name, students_taken (מספר הנבחנים), passed (מספר העוברים) ו-pass_pct, אחוז העוברים מתוך הנבחנים, מעוגל ל-2 ספרות אחרי הנקודה (NULL אם איש לא נבחן). מיינו לפי batch_name ואז title, שניהם עולים.`,
+    hint: `בנו קודם לכל מבחן את רשימת הציונים שלו יחד עם שם הקבוצה, ובדקו לכל ציון אם הוא עובר את הסף. שימו לב מי נספר כנבחן ומה קורה כשאין ציונים בכלל.`,
+    solution: `SELECT t.title, b.batch_name,
+  COUNT(s.marks_obtained) AS students_taken,
+  COUNT(CASE WHEN s.marks_obtained * 100 >= 40 * t.total_marks THEN 1 END) AS passed,
+  ROUND(100.0 * COUNT(CASE WHEN s.marks_obtained * 100 >= 40 * t.total_marks THEN 1 END) / NULLIF(COUNT(s.marks_obtained), 0), 2) AS pass_pct
+FROM d1228_tests t
+JOIN d1228_batches b ON b.batch_id = t.batch_id
+LEFT JOIN d1228_scores s ON s.test_id = t.test_id
+GROUP BY t.test_id, t.title, b.batch_name
+ORDER BY b.batch_name, t.title;`,
+    ordered: true,
+  },
+  {
+    id: 'd20261228_a1',
+    level: 'advanced',
+    added: '2026-12-28',
+    source: 'GitHub (Dorianteffo/sql_interview)',
+    company: '',
+    ref: 'Solving SQL Interview Query for Data Analyst asked by a Product based company (attendance percentage per session)',
+    url: 'https://github.com/Dorianteffo/sql_interview',
+    title: 'מגמת הנוכחות בין מפגשים',
+    tables: ['d1228_batches', 'd1228_instructors', 'd1228_enroll', 'd1228_sessions', 'd1228_attendance'],
+    prompt: `בכל קבוצת לימוד (d1228_batches) יש מפגשים (d1228_sessions) שמעביר מדריך (d1228_instructors). בטבלה d1228_enroll רשום מי התלמידים בכל קבוצה, ובטבלה d1228_attendance יש שורה לכל הגעה של תלמיד למפגש (ייתכנו רישומים כפולים, וגם רישום של מי שאינו רשום לקבוצת המפגש, ואלה לא נחשבים). החזירו לכל מפגש: batch_name, session_date, instructor (שם המדריך), attendance_pct, אחוז התלמידים הרשומים בקבוצה שהגיעו למפגש (עיגול ל-2 ספרות), ו-change_pts, ההפרש באחוזים בין הנוכחות במפגש לנוכחות במפגש הקודם של אותה קבוצה לפי תאריך (NULL במפגש הראשון של הקבוצה). מיינו לפי batch_name ואז session_date, שניהם עולים.`,
+    hint: `קודם חשבו נוכחות לכל מפגש בנפרד: כמה תלמידים שונים מהקבוצה הגיעו ביחס לכמה רשומים בה. אחר כך, כשהמפגשים של כל קבוצה מסודרים לפי תאריך, השוו כל אחד לזה שקדם לו.`,
+    solution: `WITH att AS (
+  SELECT s.session_id, s.batch_id, s.session_date, s.instructor_id,
+    (SELECT COUNT(DISTINCT a.student_id) FROM d1228_attendance a
+       JOIN d1228_enroll e ON e.student_id = a.student_id AND e.batch_id = s.batch_id
+       WHERE a.session_id = s.session_id) AS present,
+    (SELECT COUNT(*) FROM d1228_enroll e WHERE e.batch_id = s.batch_id) AS enrolled
+  FROM d1228_sessions s
+), p AS (
+  SELECT b.batch_name, att.session_date, i.name AS instructor,
+    ROUND(100.0 * att.present / att.enrolled, 2) AS attendance_pct
+  FROM att
+  JOIN d1228_batches b ON b.batch_id = att.batch_id
+  JOIN d1228_instructors i ON i.instructor_id = att.instructor_id
+)
+SELECT batch_name, session_date, instructor, attendance_pct,
+  ROUND(attendance_pct - LAG(attendance_pct) OVER (PARTITION BY batch_name ORDER BY session_date), 2) AS change_pts
+FROM p
+ORDER BY batch_name, session_date;`,
+    ordered: true,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);

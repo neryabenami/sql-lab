@@ -2353,4 +2353,36 @@ INSERT INTO d1227_readings VALUES
 ('A','2026-07-01',20),('A','2026-07-02',22),('A','2026-07-04',22),('A','2026-07-05',19),('A','2026-07-09',25),('A','2026-07-10',24),('A','2026-07-12',26),
 ('B','2026-07-03',30),('B','2026-07-04',28),('B','2026-07-06',29),('B','2026-07-07',30),
 ('C','2026-07-01',15),('C','2026-07-02',16),('C','2026-07-03',17),('C','2026-07-04',18);
+-- 2026-12-28
+CREATE TABLE d1228_search_stats (country TEXT, search_cat TEXT, num_search INTEGER, zero_result_pct INTEGER);
+INSERT INTO d1228_search_stats VALUES
+('IL','dog',90,10),('IL','home',300,30),('IL','tax',NULL,20),('IL','cat',200,NULL),
+('US','dog',50,0),('US','home',150,20),('US','tax',200,7),
+('UK','dog',NULL,NULL),('UK','tax',NULL,40),
+('FR','home',80,NULL),('FR','dog',120,NULL),
+('DE','tax',400,10),('DE','dog',100,60);
+CREATE TABLE d1228_batches (batch_id INTEGER PRIMARY KEY, batch_name TEXT);
+INSERT INTO d1228_batches VALUES (1,'Alpha'),(2,'Beta'),(3,'Gamma');
+CREATE TABLE d1228_tests (test_id INTEGER PRIMARY KEY, batch_id INTEGER, title TEXT, total_marks INTEGER);
+INSERT INTO d1228_tests VALUES (1,1,'Midterm',50),(2,1,'Final',100),(3,2,'Quiz 1',20),(4,2,'Midterm',80),(5,3,'Quiz 1',30);
+CREATE TABLE d1228_scores (test_id INTEGER, student_id INTEGER, marks_obtained INTEGER);
+INSERT INTO d1228_scores VALUES
+(1,1,20),(1,2,19),(1,3,35),(1,4,NULL),
+(2,1,40),(2,2,80),(2,3,39),(2,4,55),
+(3,5,8),(3,6,7),(3,7,15),
+(4,5,31),(4,6,32),(4,7,NULL);
+CREATE TABLE d1228_instructors (instructor_id INTEGER PRIMARY KEY, name TEXT);
+INSERT INTO d1228_instructors VALUES (1,'Dana'),(2,'Omer'),(3,'Noa');
+CREATE TABLE d1228_enroll (student_id INTEGER, batch_id INTEGER);
+INSERT INTO d1228_enroll VALUES (1,1),(2,1),(3,1),(4,1),(5,2),(6,2),(7,2),(8,2),(9,2),(10,3),(11,3);
+CREATE TABLE d1228_sessions (session_id INTEGER PRIMARY KEY, batch_id INTEGER, instructor_id INTEGER, session_date TEXT);
+INSERT INTO d1228_sessions VALUES (1,1,2,'2026-03-09'),(2,1,1,'2026-03-02'),(3,1,1,'2026-03-16'),(4,2,2,'2026-03-03'),(5,2,2,'2026-03-10'),(6,2,3,'2026-03-17'),(7,3,3,'2026-03-04');
+CREATE TABLE d1228_attendance (session_id INTEGER, student_id INTEGER);
+INSERT INTO d1228_attendance VALUES
+(1,1),(1,2),(1,3),(1,3),(1,99),
+(2,1),(2,2),(2,3),(2,4),
+(3,1),(3,4),
+(4,5),(4,6),(4,7),(4,8),(4,9),
+(5,5),(5,6),(5,7),
+(7,10);
 `;
