@@ -8618,6 +8618,77 @@ FROM p
 ORDER BY batch_name, session_date;`,
     ordered: true,
   },
+  {
+    id: 'd20261229_b1',
+    level: 'basic',
+    added: '2026-12-29',
+    source: 'מקורי',
+    company: '',
+    ref: '',
+    url: '',
+    title: 'ביצועי חברות שילוח',
+    tables: ['d1229_shipments'],
+    prompt: `בטבלה d1229_shipments כל שורה היא משלוח עם תאריך ההזמנה (ordered_on) ותאריך היציאה בפועל (shipped_on, NULL אם המשלוח עדיין לא יצא). עבור כל חברת שילוח (carrier) שיש לה לפחות 3 משלוחים, החזירו: carrier, מספר המשלוחים הכולל (total), מספר המשלוחים שעדיין לא יצאו (pending), והממוצע של מספר הימים בין ההזמנה ליציאה, מחושב רק על משלוחים שיצאו, מעוגל לספרה אחת אחרי הנקודה (avg_days). סדר השורות לא משנה.`,
+    hint: `חברה שלא הגיעה ל-3 משלוחים לא נכנסת לתוצאה בכלל. שימו לב שמשלוח שלא יצא אינו נכנס לחישוב הממוצע אבל כן נספר בסך המשלוחים.`,
+    solution: `SELECT carrier,
+  COUNT(*) AS total,
+  SUM(CASE WHEN shipped_on IS NULL THEN 1 ELSE 0 END) AS pending,
+  ROUND(AVG(julianday(shipped_on) - julianday(ordered_on)), 1) AS avg_days
+FROM d1229_shipments
+GROUP BY carrier
+HAVING COUNT(*) >= 3;`,
+    ordered: false,
+  },
+  {
+    id: 'd20261229_i1',
+    level: 'intermediate',
+    added: '2026-12-29',
+    source: 'LeetCode',
+    company: '',
+    ref: "Product's Worth Over Invoices",
+    url: 'https://leetcode.doocs.org/en/lc/1677/',
+    title: 'סיכום חשבוניות לכל מוצר',
+    tables: ['d1229_products', 'd1229_invoices'],
+    prompt: `לכל מוצר בטבלה d1229_products החזירו את שמו (name) ואת הסכומים הכוללים של העמודות rest, paid, canceled ו-refunded מכל החשבוניות שלו בטבלה d1229_invoices, בשמות total_rest, total_paid, total_canceled, total_refunded. מוצר ללא חשבוניות מופיע עם אפסים, וערך חסר (NULL) בעמודה נחשב כ-0. חשבוניות של מזהה מוצר שלא קיים בטבלת המוצרים מתעלמים מהן. מיינו לפי name בסדר עולה.`,
+    hint: `התחילו מרשימת כל המוצרים ובדקו מה קורה למוצר שאין לו אף חשבונית. חשבו גם איך סכום מתנהג כשכל הערכים בקבוצה חסרים.`,
+    solution: `SELECT p.name,
+  COALESCE(SUM(COALESCE(i.rest, 0)), 0) AS total_rest,
+  COALESCE(SUM(COALESCE(i.paid, 0)), 0) AS total_paid,
+  COALESCE(SUM(COALESCE(i.canceled, 0)), 0) AS total_canceled,
+  COALESCE(SUM(COALESCE(i.refunded, 0)), 0) AS total_refunded
+FROM d1229_products p
+LEFT JOIN d1229_invoices i ON i.product_id = p.product_id
+GROUP BY p.product_id, p.name
+ORDER BY p.name;`,
+    ordered: true,
+  },
+  {
+    id: 'd20261229_a1',
+    level: 'advanced',
+    added: '2026-12-29',
+    source: 'Interview Query',
+    company: 'Facebook',
+    ref: 'Cumulative Distribution',
+    url: 'https://interviewquery.com/questions/cumulative-distribution',
+    title: 'התפלגות מצטברת של תגובות למשתמש',
+    tables: ['d1229_users', 'd1229_comments'],
+    prompt: `לכל משתמש בטבלה d1229_users ספרו כמה תגובות כתב בטבלה d1229_comments במהלך חודש מרץ 2026 (כולל כל יום 1 עד 31 במרץ, עד סוף היום). משתמש ללא תגובות במרץ נספר עם 0, ותגובות של מזהי משתמש שאינם בטבלת המשתמשים מתעלמים מהן. החזירו שורה לכל ערך שונה של מספר תגובות שמופיע בפועל אצל לפחות משתמש אחד, עם העמודות: comment_count (מספר התגובות), users (כמה משתמשים כתבו בדיוק כמות כזו), cum_users (כמה משתמשים כתבו כמות כזו או פחות). מיינו לפי comment_count בסדר עולה.`,
+    hint: `קודם חשבו מספר תגובות לכל משתמש ואז קבצו את המשתמשים לפי המספר הזה. את הסכום המצטבר מחשבים על התוצאה המקובצת, לפי סדר הערכים.`,
+    solution: `WITH c AS (
+  SELECT u.user_id, COUNT(cm.comment_id) AS n
+  FROM d1229_users u
+  LEFT JOIN d1229_comments cm ON cm.user_id = u.user_id
+    AND cm.created_at >= '2026-03-01' AND cm.created_at < '2026-04-01'
+  GROUP BY u.user_id
+), h AS (
+  SELECT n AS comment_count, COUNT(*) AS users FROM c GROUP BY n
+)
+SELECT comment_count, users,
+  SUM(users) OVER (ORDER BY comment_count) AS cum_users
+FROM h
+ORDER BY comment_count;`,
+    ordered: true,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);
