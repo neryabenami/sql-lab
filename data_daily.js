@@ -2413,4 +2413,27 @@ INSERT INTO d1229_shipments VALUES
 (6,'BlueBox','2026-05-01','2026-05-02'),(7,'BlueBox','2026-05-02','2026-05-04'),(8,'BlueBox','2026-05-06','2026-05-09'),(9,'BlueBox','2026-05-07','2026-05-08'),
 (10,'Solo','2026-05-01','2026-05-02'),(11,'Solo','2026-05-03',NULL),
 (12,'RoadRun','2026-05-05',NULL),(13,'RoadRun','2026-05-06',NULL),(14,'RoadRun','2026-05-08','2026-05-15');
+
+-- 2026-12-30
+CREATE TABLE d1230_products (product_id INTEGER, product_name TEXT, country TEXT);
+INSERT INTO d1230_products VALUES
+(1,'Scan Pro','US'),(2,'Pocket Lens','US'),(3,'Desk Cam','IL'),(4,'Mini Tag','US'),(5,'Cloud Frame','US'),(6,'Lite Badge','US'),(7,'Edge Pad','US');
+CREATE TABLE d1230_interactions (interaction_id INTEGER, product_id INTEGER, interaction_type TEXT, interaction_count INTEGER, interaction_date TEXT);
+INSERT INTO d1230_interactions VALUES
+(1,1,'validate',6,'2026-12-24'),(2,1,'view',10,'2026-12-25'),(3,1,'validate',4,'2026-12-30'),(4,1,'share',5,'2026-12-31'),(5,1,'validate',50,'2026-12-23'),
+(6,2,'view',12,'2026-12-26'),(7,2,'share',3,'2026-12-28'),(8,2,'view',5,'2026-12-29'),
+(9,3,'validate',20,'2026-12-27'),(10,3,'view',20,'2026-12-27'),
+(11,4,'validate',9,'2026-12-28'),(12,4,'view',3,'2026-12-24'),(13,4,'validate',3,'2026-12-30'),
+(14,5,'view',40,'2026-12-10'),
+(15,6,'validate',3,'2026-12-25'),(16,6,'view',4,'2026-12-26'),
+(17,7,'view',10,'2026-12-24'),(18,7,'share',5,'2026-12-30'),(19,7,'validate',1,'2026-12-31');
+CREATE TABLE d1230_friendships (user1 INTEGER, user2 INTEGER);
+INSERT INTO d1230_friendships VALUES
+(1,2),(1,3),(1,4),(2,3),(2,5),(3,6),(4,7),(7,8),(8,5),(1,8);
+CREATE TABLE d1230_friend_edges (user_id INTEGER, friend_id INTEGER);
+INSERT INTO d1230_friend_edges VALUES
+(1,2),(1,3),(1,4),(2,5),(3,5),(5,4),(6,2),(3,6),(6,1),(2,7),(7,3),(8,4),(8,3),(9,8),(2,1),(10,7);
+CREATE TABLE d1230_blocks (blocker_id INTEGER, blocked_id INTEGER);
+INSERT INTO d1230_blocks VALUES
+(1,5),(4,2),(8,1);
 `;

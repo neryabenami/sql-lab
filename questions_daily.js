@@ -8689,6 +8689,89 @@ FROM h
 ORDER BY comment_count;`,
     ordered: true,
   },
+  {
+    id: 'd20261230_b1',
+    level: 'basic',
+    added: '2026-12-30',
+    source: 'PracHub',
+    company: 'Meta',
+    ref: 'Write SQL with HAVING and efficient joins',
+    url: 'https://prachub.com/interview-questions/write-sql-with-having-and-efficient-joins',
+    title: 'אחוז אימותים במוצרים אמריקאיים בשבוע האחרון',
+    tables: ['d1230_products', 'd1230_interactions'],
+    prompt: `בטבלה d1230_interactions כל שורה מתארת כמות אינטראקציות (interaction_count) מסוג מסוים (interaction_type) במוצר ביום מסוים. בטבלה d1230_products מופיעה המדינה של כל מוצר. התייחסו רק למוצרים שהמדינה שלהם היא US ורק לאינטראקציות שהתאריך שלהן בין 2026-12-24 ל-2026-12-30 (כולל שני הקצוות). החזירו רק מוצרים שסך האינטראקציות שלהם בטווח הזה (מכל הסוגים) הוא לפחות 10. עבור כל מוצר כזה החזירו את העמודות: product_id, total_interactions (סך האינטראקציות), validate_pct (האחוז שמהווים האינטראקציות מסוג validate מתוך הסך, מעוגל לשתי ספרות אחרי הנקודה).`,
+    hint: `חשבו לכל מוצר שני סכומים על אותן שורות מסוננות: סך כל האינטראקציות, וסך האינטראקציות מהסוג המבוקש בלבד. את הסינון לפי סכום מבצעים אחרי שהשורות קובצו לפי מוצר.`,
+    solution: `SELECT p.product_id,
+  SUM(i.interaction_count) AS total_interactions,
+  ROUND(100.0 * SUM(CASE WHEN i.interaction_type = 'validate' THEN i.interaction_count ELSE 0 END) / SUM(i.interaction_count), 2) AS validate_pct
+FROM d1230_products p
+JOIN d1230_interactions i ON i.product_id = p.product_id
+WHERE p.country = 'US'
+  AND i.interaction_date BETWEEN '2026-12-24' AND '2026-12-30'
+GROUP BY p.product_id
+HAVING SUM(i.interaction_count) >= 10;`,
+    ordered: false,
+  },
+  {
+    id: 'd20261230_i1',
+    level: 'intermediate',
+    added: '2026-12-30',
+    source: 'StrataScratch',
+    company: 'Meta',
+    ref: 'Popularity Percentage',
+    url: 'https://python.plainenglish.io/part-4-popularity-percentage-asked-by-facebook-meta-3604b97e4346',
+    title: 'אחוז הפופולריות של כל משתמש ברשת',
+    tables: ['d1230_friendships'],
+    prompt: `בטבלה d1230_friendships כל שורה היא חברות הדדית אחת בין שני משתמשים (user1, user2), והיא מופיעה פעם אחת בלבד, בלי קשר לסדר השניים. משתמש יכול להופיע רק בעמודה user1 או רק בעמודה user2. הפופולריות של משתמש היא מספר החברים שלו חלקי המספר הכולל של המשתמשים השונים שמופיעים בטבלה, כפול 100. החזירו לכל משתמש שמופיע בטבלה את העמודות: user1 (מזהה המשתמש), popularity_percent (הפופולריות, מעוגלת לשתי ספרות אחרי הנקודה). מיינו לפי מזהה המשתמש בסדר עולה.`,
+    hint: `כל חברות נספרת פעמיים, פעם לכל אחד מהשניים. צריך קודם לראות כל משתמש לפי כל השורות שבהן הוא מופיע, בשני הצדדים, ואת המכנה לחשב ממספר המשתמשים השונים בכל הטבלה.`,
+    solution: `WITH u AS (
+  SELECT user1 AS id FROM d1230_friendships
+  UNION
+  SELECT user2 FROM d1230_friendships
+), e AS (
+  SELECT user1 AS id FROM d1230_friendships
+  UNION ALL
+  SELECT user2 FROM d1230_friendships
+)
+SELECT id AS user1,
+  ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM u), 2) AS popularity_percent
+FROM e
+GROUP BY id
+ORDER BY id;`,
+    ordered: true,
+  },
+  {
+    id: 'd20261230_a1',
+    level: 'advanced',
+    added: '2026-12-30',
+    source: 'PracHub',
+    company: 'Meta',
+    ref: 'Recommend Friends of Friends with Mutual Friend Counts, Excluding Direct Friends and Blocked Users',
+    url: 'https://prachub.com/coding-questions/recommend-friends-of-friends-with-mutual-friend-counts-excluding-direct-friends-and-blocked-users',
+    title: 'המלצות חברים לפי חברים משותפים',
+    tables: ['d1230_friend_edges', 'd1230_blocks'],
+    prompt: `בטבלה d1230_friend_edges כל שורה (user_id, friend_id) מתארת חברות הדדית בין שני משתמשים. כל חברות נשמרה בכיוון כלשהו, ולפעמים היא מופיעה פעמיים בשני הכיוונים. בטבלה d1230_blocks כל שורה (blocker_id, blocked_id) מתארת שמשתמש אחד חסם את האחר. הציעו לכל משתמש משתמשים אחרים שאינם חברים שלו ושיש לו איתם לפחות 2 חברים משותפים. אל תציעו משתמש אם יש חסימה ביניהם, בכל אחד משני הכיוונים. אם משתמש A מוצע ל-B, גם B מוצע ל-A (כל עוד התנאים מתקיימים). החזירו את העמודות: user_id, recommended_id, mutual_friends (מספר החברים המשותפים השונים). מיינו לפי user_id בסדר עולה, אחר כך לפי mutual_friends בסדר יורד, ואחר כך לפי recommended_id בסדר עולה.`,
+    hint: `קודם הפכו את החברויות לרשימה שבה כל קשר מופיע בשני הכיוונים ללא כפילויות. אחר כך חפשו זוגות שמחוברים דרך אותו אדם, והוציאו מהם זוגות שכבר מחוברים ישירות או שחסומים.`,
+    solution: `WITH e AS (
+  SELECT user_id AS a, friend_id AS b FROM d1230_friend_edges
+  UNION
+  SELECT friend_id, user_id FROM d1230_friend_edges
+), bl AS (
+  SELECT blocker_id AS x, blocked_id AS y FROM d1230_blocks
+  UNION
+  SELECT blocked_id, blocker_id FROM d1230_blocks
+)
+SELECT f1.a AS user_id, f2.b AS recommended_id, COUNT(*) AS mutual_friends
+FROM e f1
+JOIN e f2 ON f1.b = f2.a
+WHERE f2.b <> f1.a
+  AND NOT EXISTS (SELECT 1 FROM e WHERE e.a = f1.a AND e.b = f2.b)
+  AND NOT EXISTS (SELECT 1 FROM bl WHERE bl.x = f1.a AND bl.y = f2.b)
+GROUP BY f1.a, f2.b
+HAVING COUNT(*) >= 2
+ORDER BY user_id, mutual_friends DESC, recommended_id;`,
+    ordered: true,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);
