@@ -8772,6 +8772,53 @@ HAVING COUNT(*) >= 2
 ORDER BY user_id, mutual_friends DESC, recommended_id;`,
     ordered: true,
   },
+  // ===== 2026-12-31 =====
+  {
+    id: 'd20261231_b1', level: 'basic', added: '2026-12-31', source: 'מקורי', company: '',
+    ref: '', url: '',
+    title: 'שיעור הזמנות עם קופון לפי ערוץ', tables: ['d1231_orders'],
+    prompt: 'בטבלה d1231_orders כל שורה היא הזמנה. הזמנה נחשבת "עם קופון" רק אם בעמודה coupon_code יש ערך שאינו NULL ואינו מחרוזת ריקה. לכל ערוץ (channel) שיש בו לפחות 3 הזמנות, החזירו: channel, מספר ההזמנות (total_orders), מספר ההזמנות עם קופון (coupon_orders) ואחוז ההזמנות עם קופון מתוך כלל ההזמנות בערוץ, מעוגן לשתי ספרות אחרי הנקודה (coupon_pct).',
+    hint: 'שימו לב שיש שני סוגי "ריק" בעמודת הקופון. חשבו לכל הזמנה האם היא עם קופון, ואז סכמו לפי ערוץ.',
+    solution: `SELECT channel, COUNT(*) AS total_orders,
+  SUM(coupon_code IS NOT NULL AND coupon_code <> '') AS coupon_orders,
+  ROUND(100.0 * SUM(coupon_code IS NOT NULL AND coupon_code <> '') / COUNT(*), 2) AS coupon_pct
+FROM d1231_orders
+GROUP BY channel
+HAVING COUNT(*) >= 3;`,
+    ordered: false,
+  },
+  {
+    id: 'd20261231_i1', level: 'intermediate', added: '2026-12-31', source: 'LeetCode', company: '',
+    ref: 'Find Books with No Available Copies', url: 'https://leetcode.com/problems/find-books-with-no-available-copies/',
+    title: 'ספרים שכל עותקיהם מושאלים', tables: ['d1231_library_books', 'd1231_loans'],
+    prompt: 'בטבלה d1231_library_books יש ספרים וכמות העותקים של כל אחד (total_copies). בטבלה d1231_loans כל שורה היא השאלה של עותק אחד, והשאלה שעדיין לא הוחזרה מסומנת ב-returned_on ריק (NULL). החזירו את הספרים שכל עותקיהם מושאלים כרגע: book_id, title ומספר ההשאלות הפעילות (active_loans).',
+    hint: 'ספרו לכל ספר כמה השאלות עדיין פתוחות, והשוו את המספר לכמות העותקים שיש לספרייה.',
+    solution: `SELECT b.book_id, b.title, COUNT(*) AS active_loans
+FROM d1231_library_books b
+JOIN d1231_loans l ON l.book_id = b.book_id
+WHERE l.returned_on IS NULL
+GROUP BY b.book_id, b.title, b.total_copies
+HAVING COUNT(*) >= b.total_copies;`,
+    ordered: false,
+  },
+  {
+    id: 'd20261231_a1', level: 'advanced', added: '2026-12-31', source: 'PracHub', company: '',
+    ref: 'Build a cumulative count of users by comment frequency', url: 'https://prachub.com/interview-questions/build-a-cumulative-count-of-users-by-comment-frequency',
+    title: 'התפלגות מצטברת של משתמשים לפי מספר תגובות', tables: ['d1231_comments'],
+    prompt: 'בטבלה d1231_comments כל שורה היא תגובה. התעלמו מתגובות שנמחקו (is_deleted = 1); משתמש שכל תגובותיו נמחקו אינו נספר. לכל ערך k מ-1 ועד המספר הגבוה ביותר של תגובות שיש למשתמש כלשהו (כולל ערכי k שאף משתמש לא הגיע בדיוק אליהם), החזירו: k, מספר המשתמשים שכתבו בדיוק k תגובות (users_exactly) ומספר המשתמשים שכתבו לפחות k תגובות (users_at_least). מיינו לפי k בסדר עולה.',
+    hint: 'קודם חשבו לכל משתמש כמה תגובות פעילות יש לו, ובנו רשימה של כל הערכים האפשריים של k. אחר כך לכל k ספרו את המשתמשים שעומדים בכל אחד משני התנאים.',
+    solution: `WITH RECURSIVE per_user AS (
+  SELECT user_id, COUNT(*) AS c FROM d1231_comments WHERE is_deleted = 0 GROUP BY user_id
+), ks(k) AS (
+  SELECT 1 UNION ALL SELECT k + 1 FROM ks WHERE k < (SELECT MAX(c) FROM per_user)
+)
+SELECT k,
+  (SELECT COUNT(*) FROM per_user WHERE c = k) AS users_exactly,
+  (SELECT COUNT(*) FROM per_user WHERE c >= k) AS users_at_least
+FROM ks
+ORDER BY k;`,
+    ordered: true,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);

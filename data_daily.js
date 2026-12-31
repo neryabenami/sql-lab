@@ -2436,4 +2436,24 @@ INSERT INTO d1230_friend_edges VALUES
 CREATE TABLE d1230_blocks (blocker_id INTEGER, blocked_id INTEGER);
 INSERT INTO d1230_blocks VALUES
 (1,5),(4,2),(8,1);
+-- 2026-12-31
+CREATE TABLE d1231_orders (order_id INTEGER, channel TEXT, coupon_code TEXT, amount INTEGER);
+INSERT INTO d1231_orders VALUES
+(1,'web',NULL,100),(2,'web','SAVE10',80),(3,'web','',60),(4,'web','SAVE10',120),(5,'web',NULL,50),
+(6,'app','WELCOME',40),(7,'app','WELCOME',70),(8,'app',NULL,30),(9,'app','SAVE10',90),
+(10,'store',NULL,200),(11,'store','',150),(12,'store',NULL,75),(15,'store','VIP',300),(16,'store',NULL,20),
+(13,'phone','SAVE10',60),(14,'phone',NULL,45);
+CREATE TABLE d1231_library_books (book_id INTEGER, title TEXT, total_copies INTEGER);
+INSERT INTO d1231_library_books VALUES
+(1,'Dune',2),(2,'Emma',1),(3,'Ulysses',3),(4,'Hamlet',1),(5,'Walden',2),(6,'Beloved',2);
+CREATE TABLE d1231_loans (loan_id INTEGER, book_id INTEGER, member_id INTEGER, borrowed_on TEXT, returned_on TEXT);
+INSERT INTO d1231_loans VALUES
+(1,1,10,'2026-12-01',NULL),(2,1,11,'2026-12-05',NULL),(3,1,12,'2026-11-01','2026-11-20'),
+(4,2,10,'2026-12-10',NULL),(5,2,13,'2026-10-01','2026-10-15'),
+(6,3,11,'2026-12-02',NULL),(7,3,12,'2026-12-03',NULL),(8,3,13,'2026-11-05','2026-11-30'),
+(9,4,14,'2026-11-11','2026-12-01'),
+(10,5,10,'2026-12-20',NULL),(11,5,14,'2026-12-21',NULL),(12,5,11,'2026-09-01','2026-09-30');
+CREATE TABLE d1231_comments (comment_id INTEGER, user_id INTEGER, post_id INTEGER, is_deleted INTEGER);
+INSERT INTO d1231_comments VALUES
+(1,1,101,0),(2,2,102,0),(3,3,103,0),(4,3,104,0),(5,4,100,0),(6,4,101,0),(7,4,102,0),(8,4,103,0),(9,5,104,0),(10,5,100,0),(11,5,101,0),(12,5,102,0),(13,6,103,0),(14,6,104,0),(15,6,100,0),(16,6,101,0),(17,7,102,0),(18,7,103,0),(19,7,104,0),(20,7,100,0),(21,7,101,0),(22,7,102,0),(23,7,103,0),(24,8,101,1),(25,8,102,1),(26,3,103,1),(27,1,104,1);
 `;
