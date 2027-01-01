@@ -8819,6 +8819,57 @@ FROM ks
 ORDER BY k;`,
     ordered: true,
   },
+  {
+    id: 'd20270101_b1', level: 'basic', added: '2027-01-01', source: 'StrataScratch', company: 'Airbnb',
+    ref: '3 Bed Minimum', url: 'https://platform.stratascratch.com/coding/9627-3-bed-minimum',
+    title: 'שכונות עם מספיק מיטות בממוצע', tables: ['d0101_listings'],
+    prompt: 'בטבלה d0101_listings כל שורה היא דירה להשכרה עם מספר המיטות שלה (beds). במקרים מסוימים מספר המיטות לא ידוע (NULL), ודירות כאלה אינן נחשבות בשום חישוב. החזירו את השכונות שסך המיטות בהן (של דירות שהמספר שלהן ידוע) הוא לפחות 6: neighborhood, מספר הדירות עם מספר מיטות ידוע (listings) וממוצע המיטות לדירה מעוגל לשתי ספרות אחרי הנקודה (avg_beds). מיינו לפי avg_beds מהגבוה לנמוך, ובשוויון לפי שם השכונה בסדר אלפביתי עולה.',
+    hint: 'שאלו את עצמכם איזה תנאי אפשר לבדוק רק אחרי שכל שכונה סוכמה, ומה קורה לדירות בלי מידע על מיטות כשסופרים אותן.',
+    solution: `SELECT neighborhood, COUNT(beds) AS listings, ROUND(AVG(beds), 2) AS avg_beds
+FROM d0101_listings
+WHERE beds IS NOT NULL
+GROUP BY neighborhood
+HAVING SUM(beds) >= 6
+ORDER BY avg_beds DESC, neighborhood ASC;`,
+    ordered: true,
+  },
+  {
+    id: 'd20270101_i1', level: 'intermediate', added: '2027-01-01', source: 'DataInterview', company: 'Stripe',
+    ref: 'Top 33 SQL Interview Questions (2026) (merchants with no successful charge in the last 90 days)', url: 'https://www.datainterview.com/blog/sql-interview-questions',
+    title: 'סוחרים בלי חיוב מוצלח ב-90 הימים האחרונים', tables: ['d0101_merchants', 'd0101_charges'],
+    prompt: 'בטבלה d0101_merchants יש סוחרים, ובטבלה d0101_charges כל שורה היא ניסיון חיוב עם סטטוס (status: succeeded, failed או refunded). חיוב נחשב מוצלח רק בסטטוס succeeded. נניח שהיום הוא 2026-12-31, ו"90 הימים האחרונים" הם התאריכים מ-2026-10-02 עד 2026-12-31 כולל. החזירו את כל הסוחרים (גם כאלה שאין להם אף חיוב) שלא היה להם חיוב מוצלח בתקופה הזו: merchant_id, name, תאריך החיוב המוצלח האחרון שלהם אי פעם (last_success_date, NULL אם מעולם לא היה) ומספר הימים שעברו ממנו עד 2026-12-31 (days_since, NULL אם מעולם לא היה חיוב מוצלח).',
+    hint: 'חשבו לכל סוחר את תאריך החיוב המוצלח האחרון שלו, וזכרו שסוחר ללא חיובים מוצלחים בכלל צריך להישאר בתוצאה. בדקו מה קורה בגבול של 2026-10-02.',
+    solution: `SELECT m.merchant_id, m.name,
+  MAX(CASE WHEN c.status = 'succeeded' THEN c.charged_on END) AS last_success_date,
+  CAST(julianday('2026-12-31') - julianday(MAX(CASE WHEN c.status = 'succeeded' THEN c.charged_on END)) AS INTEGER) AS days_since
+FROM d0101_merchants m
+LEFT JOIN d0101_charges c ON c.merchant_id = m.merchant_id
+GROUP BY m.merchant_id, m.name
+HAVING COALESCE(MAX(CASE WHEN c.status = 'succeeded' THEN c.charged_on END), '0000') < '2026-10-02';`,
+    ordered: false,
+  },
+  {
+    id: 'd20270101_a1', level: 'advanced', added: '2027-01-01', source: 'InterviewStack', company: '',
+    ref: 'SQL for Growth Analytics: last-touch and time-decay attribution', url: 'https://www.interviewstack.io/business_intelligence_analyst/categories/question-bank/sql-for-growth-analytics',
+    title: 'ייחוס הכנסות לערוצים עם משקל שדועך בזמן', tables: ['d0101_touches', 'd0101_purchases'],
+    prompt: 'בטבלה d0101_touches כל שורה היא נקודת מגע שיווקית של משתמש דרך ערוץ (channel), ובטבלה d0101_purchases כל שורה היא רכישה. לכל רכישה נחשבות נקודות המגע של אותו משתמש שהתרחשו בטווח של עד 30 ימים לפני יום הרכישה, כולל יום הרכישה עצמו (נקודות מגע אחרי הרכישה או מוקדמות יותר לא נחשבות). משקל כל נקודת מגע הוא 31 פחות מספר הימים שחלפו בינה לבין הרכישה (מגע ביום הרכישה משקלו 31, מגע 30 ימים לפני - משקלו 1). סכום הרכישה מתחלק בין נקודות המגע שלה ביחס למשקליהן. רכישה בלי אף נקודת מגע רלוונטית אינה נכללת. החזירו לכל ערוץ את סך ההכנסה שיוחסה לו מכל הרכישות, מעוגל לשתי ספרות אחרי הנקודה: channel, attributed_revenue. מיינו לפי attributed_revenue מהגבוה לנמוך, ובשוויון לפי שם הערוץ.',
+    hint: 'קודם בנו לכל רכישה רשימה של נקודות המגע הרלוונטיות עם משקל לכל אחת, אחר כך חשבו לכל רכישה את סך המשקלים שלה, ורק אז חלקו את הסכום. אל תשכחו שבערוץ אחד יכולות להיות כמה נקודות מגע באותה רכישה.',
+    solution: `WITH weighted AS (
+  SELECT p.purchase_id, p.amount, t.channel,
+    31 - CAST(julianday(p.purchased_on) - julianday(t.touched_on) AS INTEGER) AS w
+  FROM d0101_purchases p
+  JOIN d0101_touches t ON t.user_id = p.user_id
+    AND t.touched_on BETWEEN date(p.purchased_on, '-30 days') AND p.purchased_on
+), totals AS (
+  SELECT purchase_id, SUM(w) AS total_w FROM weighted GROUP BY purchase_id
+)
+SELECT w.channel, ROUND(SUM(w.amount * 1.0 * w.w / t.total_w), 2) AS attributed_revenue
+FROM weighted w
+JOIN totals t ON t.purchase_id = w.purchase_id
+GROUP BY w.channel
+ORDER BY attributed_revenue DESC, w.channel ASC;`,
+    ordered: true,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);

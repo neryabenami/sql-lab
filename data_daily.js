@@ -2456,4 +2456,31 @@ INSERT INTO d1231_loans VALUES
 CREATE TABLE d1231_comments (comment_id INTEGER, user_id INTEGER, post_id INTEGER, is_deleted INTEGER);
 INSERT INTO d1231_comments VALUES
 (1,1,101,0),(2,2,102,0),(3,3,103,0),(4,3,104,0),(5,4,100,0),(6,4,101,0),(7,4,102,0),(8,4,103,0),(9,5,104,0),(10,5,100,0),(11,5,101,0),(12,5,102,0),(13,6,103,0),(14,6,104,0),(15,6,100,0),(16,6,101,0),(17,7,102,0),(18,7,103,0),(19,7,104,0),(20,7,100,0),(21,7,101,0),(22,7,102,0),(23,7,103,0),(24,8,101,1),(25,8,102,1),(26,3,103,1),(27,1,104,1);
+-- 2027-01-01
+CREATE TABLE d0101_listings (listing_id INTEGER, neighborhood TEXT, beds INTEGER);
+INSERT INTO d0101_listings VALUES
+(1,'Florentin',2),(2,'Florentin',1),(3,'Florentin',3),(4,'Florentin',NULL),
+(5,'Neve Tzedek',4),(6,'Neve Tzedek',2),
+(7,'Jaffa',1),(8,'Jaffa',2),(9,'Jaffa',1),
+(10,'Carmel',3),(11,'Carmel',3),
+(12,'Ramat Aviv',2),(13,'Ramat Aviv',2),(14,'Ramat Aviv',2),
+(15,'Old North',5),(16,'Old North',NULL);
+CREATE TABLE d0101_merchants (merchant_id INTEGER, name TEXT);
+INSERT INTO d0101_merchants VALUES (1,'Cafe Lev'),(2,'Book Nook'),(3,'Pixel Shop'),(4,'Green Market'),(5,'Fast Bike'),(6,'Tea House'),(7,'Old Records');
+CREATE TABLE d0101_charges (charge_id INTEGER, merchant_id INTEGER, charged_on TEXT, status TEXT, amount INTEGER);
+INSERT INTO d0101_charges VALUES
+(1,1,'2026-10-02','succeeded',50),(2,1,'2026-08-01','succeeded',40),
+(3,2,'2026-10-01','succeeded',70),(4,2,'2026-11-15','failed',30),
+(5,3,'2026-07-09','succeeded',90),(6,3,'2026-11-20','failed',25),(7,3,'2026-12-01','failed',25),
+(9,5,'2026-12-30','succeeded',15),(10,5,'2026-12-31','succeeded',20),
+(11,6,'2026-08-20','succeeded',60),(12,6,'2026-11-05','refunded',60),
+(13,7,'2026-03-03','failed',10),(14,7,'2026-12-15','failed',10);
+CREATE TABLE d0101_touches (touch_id INTEGER, user_id INTEGER, channel TEXT, touched_on TEXT);
+INSERT INTO d0101_touches VALUES
+(1,1,'email','2026-11-20'),(2,1,'search','2026-12-05'),(3,1,'social','2026-12-10'),(4,1,'email','2026-12-10'),(5,1,'search','2026-10-01'),
+(6,2,'social','2026-11-01'),(7,2,'social','2026-12-01'),(8,2,'display','2026-12-20'),
+(9,3,'search','2026-12-05'),(10,4,'email','2026-12-28');
+CREATE TABLE d0101_purchases (purchase_id INTEGER, user_id INTEGER, purchased_on TEXT, amount INTEGER);
+INSERT INTO d0101_purchases VALUES
+(1,1,'2026-12-15',120),(2,1,'2026-12-30',60),(3,2,'2026-12-22',90),(4,3,'2026-12-05',40),(5,4,'2026-12-20',70),(6,5,'2026-12-10',30);
 `;
