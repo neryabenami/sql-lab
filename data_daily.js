@@ -2483,4 +2483,30 @@ INSERT INTO d0101_touches VALUES
 CREATE TABLE d0101_purchases (purchase_id INTEGER, user_id INTEGER, purchased_on TEXT, amount INTEGER);
 INSERT INTO d0101_purchases VALUES
 (1,1,'2026-12-15',120),(2,1,'2026-12-30',60),(3,2,'2026-12-22',90),(4,3,'2026-12-05',40),(5,4,'2026-12-20',70),(6,5,'2026-12-10',30);
+-- 2027-01-02
+CREATE TABLE d0102_stations (station_id INTEGER, city TEXT, state TEXT);
+INSERT INTO d0102_stations VALUES
+(1,'Atlanta','GA'),(2,'Boston','MA'),(3,'Orlando','FL'),(4,'Eugene','OR'),(5,'Atlanta','GA'),
+(6,'Denver','CO'),(7,'Anchorage','AK'),(8,'Yuma','AZ'),(9,'ELKO','NV'),(10,'Irvine','CA'),
+(11,'Omaha','NE'),(12,'Austin','TX'),(13,NULL,'WA'),(14,'Ohio Falls','IN'),(15,'Urbana','IL'),(16,'Ada','OK'),(17,'Eugene','OR');
+CREATE TABLE d0102_votes (voter TEXT, candidate TEXT);
+INSERT INTO d0102_votes VALUES
+('v1','Avi'),
+('v2','Avi'),('v2','Bar'),
+('v3','Cohen'),('v3','Dana'),('v3','Eli'),
+('v4',NULL),
+('v5','Cohen'),('v5','Avi'),
+('v6','Bar'),
+('v7','Dana'),
+('v8','Cohen'),('v8','Dana'),
+('v9','Bar'),('v9','Eli');
+CREATE TABLE d0102_completions (student_id INTEGER, course TEXT, completed_at TEXT, rating INTEGER);
+INSERT INTO d0102_completions VALUES
+(1,'Statistics','2026-12-10',5),(1,'SQL Basics','2026-11-05',5),(1,'Git','2026-12-28',5),(1,'Python','2026-11-20',4),(1,'Tableau','2026-12-20',4),
+(2,'SQL Basics','2026-10-01',4),(2,'Python','2026-10-14',5),(2,'Statistics','2026-11-01',4),(2,'Tableau','2026-11-20',5),
+(3,'Python','2026-09-10',5),(3,'SQL Basics','2026-09-25',4),(3,'Statistics','2026-10-15',5),(3,'Git','2026-11-05',4),(3,'Docker','2026-12-01',5),
+(4,'SQL Basics','2026-10-01',5),(4,'Python','2026-10-10',5),(4,'Statistics','2026-10-20',5),
+(5,'SQL Basics','2026-08-01',3),(5,'Python','2026-08-15',3),(5,'Statistics','2026-09-01',4),(5,'Tableau','2026-09-15',4),(5,'Git','2026-10-01',3),(5,'Docker','2026-10-15',4),
+(6,'SQL Basics','2026-11-01',5),(6,'Python','2026-11-10',4),(6,'Statistics','2026-11-22',4),(6,'Tableau','2026-12-02',4),
+(7,'Git','2026-09-01',4),(7,'Docker','2026-09-15',4),(7,'Airflow','2026-10-01',4),(7,'dbt','2026-10-20',4);
 `;

@@ -8870,6 +8870,62 @@ GROUP BY w.channel
 ORDER BY attributed_revenue DESC, w.channel ASC;`,
     ordered: true,
   },
+  {
+    id: 'd20270102_b1', level: 'basic', added: '2027-01-02', source: 'HackerRank', company: '',
+    ref: 'Weather Observation Station 8', url: 'https://www.hackerrank.com/challenges/weather-observation-station-8/problem',
+    title: 'ערים שמתחילות ונגמרות באות תנועה', tables: ['d0102_stations'],
+    prompt: 'בטבלה d0102_stations כל שורה היא תחנת מדידה ובה שם העיר (city). החזירו את שמות הערים השונים (בלי כפילויות) שהאות הראשונה שלהן והאות האחרונה שלהן הן שתיהן אחת מהאותיות a, e, i, o, u, בלי הבדל בין אותיות גדולות לקטנות. שורות בלי שם עיר לא נכללות. עמודת הפלט: city.',
+    hint: 'בדקו בנפרד את התו הראשון ואת התו האחרון של השם, והתייחסו לשניהם באותיות קטנות. חשבו מה קורה כששם חוזר בכמה תחנות.',
+    solution: `SELECT DISTINCT city
+FROM d0102_stations
+WHERE LOWER(SUBSTR(city, 1, 1)) IN ('a', 'e', 'i', 'o', 'u')
+  AND LOWER(SUBSTR(city, -1, 1)) IN ('a', 'e', 'i', 'o', 'u');`,
+    ordered: false,
+  },
+  {
+    id: 'd20270102_i1', level: 'intermediate', added: '2027-01-02', source: 'LeetCode', company: '',
+    ref: 'Election Results', url: 'https://doocs.github.io/leetcode/en/lc/2820/',
+    title: 'המועמדים המנצחים כשקול כל בוחר מתחלק', tables: ['d0102_votes'],
+    prompt: 'בטבלה d0102_votes כל שורה היא הצבעה של בוחר (voter) למועמד (candidate). לכל בוחר יש קול אחד בסך הכול, והוא מתחלק שווה בשווה בין כל המועמדים שהבוחר הצביע להם. בוחר שהמועמד בשורה שלו הוא NULL לא הצביע לאף אחד ואין לו תרומה לאף מועמד. סכמו לכל מועמד את חלקי הקולות שקיבל, והחזירו את שמות המועמדים שסכום הקולות שלהם הוא הגבוה ביותר (אם יש שוויון - את כולם). עמודת הפלט: candidate.',
+    hint: 'קודם חשבו לכל בוחר כמה מועמדים אמיתיים בחר, וכך תדעו כמה שווה כל הצבעה שלו. אחר כך סכמו לכל מועמד ובדקו מה הסכום המרבי.',
+    solution: `WITH shares AS (
+  SELECT candidate, 1.0 / COUNT(*) OVER (PARTITION BY voter) AS share
+  FROM d0102_votes
+  WHERE candidate IS NOT NULL
+), totals AS (
+  SELECT candidate, ROUND(SUM(share), 6) AS total
+  FROM shares
+  GROUP BY candidate
+)
+SELECT candidate
+FROM totals
+WHERE total = (SELECT MAX(total) FROM totals);`,
+    ordered: false,
+  },
+  {
+    id: 'd20270102_a1', level: 'advanced', added: '2027-01-02', source: 'LeetCode', company: '',
+    ref: 'Most Common Course Pairs', url: 'https://leetcode.com/problems/most-common-course-pairs/',
+    title: 'מעברים נפוצים בין קורסים אצל תלמידים מצטיינים', tables: ['d0102_completions'],
+    prompt: 'בטבלה d0102_completions כל שורה היא קורס שתלמיד סיים (student_id, course, completed_at, rating - הדירוג שהתלמיד נתן לקורס). תלמיד נחשב מצטיין אם סיים לפחות 4 קורסים והדירוג הממוצע שנתן לקורסים שלו הוא לפחות 4.25. עבור התלמידים המצטיינים בלבד, סדרו את הקורסים של כל תלמיד לפי תאריך הסיום; מעבר הוא זוג של שני קורסים שהתלמיד סיים בזה אחר זה (בלי קורס באמצע). החזירו לכל מעבר (first_course, second_course) את מספר הפעמים שהוא הופיע בקרב כל התלמידים המצטיינים, בעמודה pair_count. מיינו לפי pair_count מהגבוה לנמוך, ובשוויון לפי first_course ואז לפי second_course בסדר עולה.',
+    hint: 'קודם קבעו מי התלמידים המצטיינים. אחר כך לכל תלמיד מהם הצמידו לכל קורס את הקורס שהסתיים מיד אחריו, ורק בסוף ספרו כמה פעמים כל צמד חוזר.',
+    solution: `WITH top_students AS (
+  SELECT student_id
+  FROM d0102_completions
+  GROUP BY student_id
+  HAVING COUNT(*) >= 4 AND AVG(rating) >= 4.25
+), seq AS (
+  SELECT course AS first_course,
+         LEAD(course) OVER (PARTITION BY student_id ORDER BY completed_at) AS second_course
+  FROM d0102_completions
+  WHERE student_id IN (SELECT student_id FROM top_students)
+)
+SELECT first_course, second_course, COUNT(*) AS pair_count
+FROM seq
+WHERE second_course IS NOT NULL
+GROUP BY first_course, second_course
+ORDER BY pair_count DESC, first_course ASC, second_course ASC;`,
+    ordered: true,
+  },
 ];
 
 QUESTIONS.push(...QUESTIONS_DAILY);
